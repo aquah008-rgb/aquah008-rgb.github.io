@@ -1,0 +1,35 @@
+{
+ "name": "Kage Run: Lari Sang Bayangan",
+ "short_name": "Kage Run",
+ "description": "Endless runner ninja: 10 ninja, 10 dunia, jurus & ultimate unik.",
+ "lang": "id",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "portrait",
+ "background_color": "#120818",
+ "theme_color": "#120818",
+ "categories": [
+  "games"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
