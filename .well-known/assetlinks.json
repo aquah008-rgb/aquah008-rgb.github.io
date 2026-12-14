@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.aquah008_rgb.kagerun",
+        "sha256_cert_fingerprints": ["C3:2D:65:EE:5D:24:C2:7C:88:19:F3:49:93:E7:D9:F0:AB:93:1C:39:D5:6A:02:6F:11:1F:84:B3:9C:DC:BE:A6"]
+      }
+    }]
