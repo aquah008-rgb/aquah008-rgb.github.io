@@ -240,7 +240,6 @@ button{font-family:inherit;cursor:pointer}
 <div class="stats"><div><span>Jarak</span><b id="oD">0</b></div><div><span>Ryo</span><b id="oC">0</b></div><div><span>Musuh</span><b id="oK">0</b></div></div>
 <p class="brec" id="oR"></p>
 <button class="big gold" id="bRv" hidden><img src="ui_again.webp" alt="">Bangkit · 1 Gulungan <small>(punya <span id="nG">0</span>)</small></button>
-<button class="big gold" id="bAd" hidden><img src="ui_play.webp" alt=""><span id="bAdT">Tonton iklan · Bangkit gratis</span></button>
 <p class="brec">Sampai di: <span id="oZ">-</span> · Rekor skor: <span id="oB">0</span></p>
 <button class="big" id="bA"><img src="ui_again.webp" alt="">Lari Lagi</button>
 <button class="ghost" id="bLb2">Papan Skor</button>
@@ -251,43 +250,6 @@ button{font-family:inherit;cursor:pointer}
 <script>
 {
 const $=id=>document.getElementById(id);
-/* ---------- iklan (AdSense H5 Games Ads) ----------
-   MATI selama client masih kosong. Isi dengan ID penerbit AdSense, contoh 'ca-pub-1234567890123456'.
-   Iklan: (1) berhadiah, hanya kalau pemain memilih menonton; (2) layar penuh, paling sering 1x tiap 4 lari & 4 menit. */
-const ADS={client:'',test:false,ok:false,runs:0,lastI:0,every:4,gap:240000,show:null,kind:''};
-(function(){
-  if(!ADS.client)return;
-  const h=location.hostname;if(location.protocol!=='https:'||/claude|anthropic/.test(h))return;
-  window.adsbygoogle=window.adsbygoogle||[];window.adBreak=window.adConfig=function(o){adsbygoogle.push(o)};
-  const sc=document.createElement('script');sc.async=true;sc.crossOrigin='anonymous';
-  sc.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+ADS.client;
-  sc.setAttribute('data-ad-client',ADS.client);if(ADS.test)sc.setAttribute('data-adbreak-test','on');
-  sc.onload=()=>{ADS.ok=true;try{adConfig({preloadAdBreaks:'on',sound:'on'})}catch(e){}};
-  document.head.appendChild(sc);
-})();
-function adMute(){try{if(ac)ac.suspend()}catch(e){}}
-function adUnmute(){try{if(ac)ac.resume()}catch(e){}}
-/* layar penuh di antara lari; selalu lanjut ke cb (juga kalau offline / iklan tidak ada) */
-function adNext(cb){
-  ADS.runs++;
-  const due=ADS.ok&&ADS.runs>=ADS.every&&Date.now()-ADS.lastI>ADS.gap;
-  if(!due){cb();return}
-  let done=false,shown=false;const fin=()=>{if(done)return;done=true;adUnmute();cb()};
-  setTimeout(()=>{if(!shown)fin()},1500);
-  try{adBreak({type:'next',name:'lari-lagi',beforeAd:()=>{shown=true;adMute()},afterAd:adUnmute,
-    adBreakDone:i=>{if(i&&i.breakStatus==='viewed'){ADS.runs=0;ADS.lastI=Date.now()}fin()}})}catch(e){fin()}
-}
-/* iklan berhadiah di layar game over: tombol muncul hanya kalau iklan siap */
-function adOffer(kind){
-  const b=$('bAd');b.hidden=true;ADS.show=null;ADS.kind=kind;
-  if(!ADS.ok)return;
-  $('bAdT').textContent=kind==='rev'?'Tonton iklan · Bangkit gratis':'Tonton iklan · Ryo x2';
-  try{adBreak({type:'reward',name:kind==='rev'?'bangkit':'ryo-x2',
-    beforeReward:show=>{if(state!=='over')return;ADS.show=show;b.hidden=false},
-    beforeAd:adMute,afterAd:adUnmute,adDismissed:()=>{},
-    adViewed:()=>{b.hidden=true;if(ADS.kind==='rev')revive(true);else adDouble()},
-    adBreakDone:()=>{ADS.show=null;b.hidden=true}})}catch(e){}
-}
 const st=$('st'),cv=$('cv'),ctx=cv.getContext('2d');
 const CFG={mus:.7,sfx:1,vib:1,low:0};try{Object.assign(CFG,JSON.parse(localStorage.getItem('kr_cfg')||'{}'))}catch(e){}
 function cfgSave(){try{localStorage.setItem('kr_cfg',JSON.stringify(CFG))}catch(e){}}
@@ -1180,11 +1142,10 @@ function over(why){
   const got=coinN-banked;SV.ryo+=got;SV.st.ryo+=got;banked=coinN;SV.st.runs++;if(DAILY)SV.st.daily=(SV.st.daily||0)+1;achCheck();save();
   $('oR').textContent='+'+got+' Ryo masuk dompet · Total '+SV.ryo+' Ryo';
   const rv=$('bRv');rv.hidden=revived||SV.gul<1;$('nG').textContent=SV.gul;
-  ADS.got=got;adOffer(revived?'x2':'rev');
 }
-function revive(free){
-  if(revived||(!free&&SV.gul<1))return;
-  if(!free)SV.gul--;save();revived=true;au();$('bAd').hidden=true;
+function revive(){
+  if(revived||SV.gul<1)return;
+  SV.gul--;save();revived=true;au();
   state='play';st.dataset.s='play';last=performance.now();
   lives=2;p.inv=2.4;p.dT=0;p.pit=false;p.vy=0;p.y=G;p.on=true;p.jumps=0;p.slide=0;p.fast=false;
   for(const o of obs){if(o.x<p.x+340&&o.x+o.w>p.x-90){if(o.t==='pit')o.bridge=true;else o.hit=true}}
@@ -2297,7 +2258,7 @@ cv.addEventListener('pointerup',()=>{if(ps&&!ps.done)jump();ps=null});
 cv.addEventListener('pointercancel',()=>{ps=null});
 const hold=(id,fn)=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();au();fn();ui(true)});
 hold('bJ',jump);hold('bS',slide);hold('bSh',throwSh);hold('bDa',dash);hold('bJu',jutsu);hold('bUl',ult);
-$('bGo').onclick=()=>start(false);$('bA').onclick=()=>adNext(()=>start(DAILY));$('bDay').onclick=()=>start(true);$('bAch').onclick=()=>{st.dataset.s='ach';renderAch()};$('bAchB').onclick=()=>{st.dataset.s='menu';renderMenu()};
+$('bGo').onclick=()=>start(false);$('bA').onclick=()=>start(DAILY);$('bDay').onclick=()=>start(true);$('bAch').onclick=()=>{st.dataset.s='ach';renderAch()};$('bAchB').onclick=()=>{st.dataset.s='menu';renderMenu()};
 $('lbT0').onclick=()=>{LB.tab=0;lbLoad()};$('lbT1').onclick=()=>{LB.tab=1;lbLoad()};$('bR').onclick=resume;
 $('bQ').onclick=menu;$('bH').onclick=menu;$('bP').onclick=pause;
 const bM=$('bM');bM.classList.toggle('mute',muted);
@@ -2324,8 +2285,7 @@ $('misl').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b
 $('bShop').onclick=()=>{st.dataset.s='shop';renderShop()};
 $('bMis').onclick=()=>{st.dataset.s='mis';renderMis()};
 $('bShB').onclick=$('bMiB').onclick=()=>{st.dataset.s='menu';renderMenu()};
-$('bRv').onclick=()=>revive(false);$('bAd').onclick=()=>{if(ADS.show){const f=ADS.show;ADS.show=null;f()}};
-function adDouble(){const g=ADS.got||0;if(g<1)return;SV.ryo+=g;SV.st.ryo+=g;save();$('oR').textContent='+'+(g*2)+' Ryo masuk dompet (x2!) · Total '+SV.ryo+' Ryo';ADS.got=0}
+$('bRv').onclick=revive;
 let SETF='menu';function setLbl(){$('vMu').textContent=$('sMu').value+'%';$('vSf').textContent=$('sSf').value+'%'}
 function setOpen(from){SETF=from;st.dataset.s='set';$('sMu').value=Math.round(CFG.mus*100);$('sSf').value=Math.round(CFG.sfx*100);$('cVi').checked=!!CFG.vib;$('cLo').checked=!!CFG.low;$('tNm').value=nick();setLbl()}
 $('bSet').onclick=()=>setOpen('menu');$('bSet2').onclick=()=>setOpen('pause');
