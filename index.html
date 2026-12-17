@@ -463,7 +463,7 @@ const STY={
   ps:'Ekor rubah menarik koin di dekatnya',jn:'Fox Dash',jd:'Wujud rubah roh 3 detik: kebal, lebih cepat, menarik SEMUA item, musuh bingung',jt:3,un:'Api Rubah',ud:'Tujuh api rubah mengitari Kohaku lalu memburu tiap musuh; semua koin tertarik',sw:'Ofuda & kunai rubah emas',
   ji:SV_('<path d="M4 3l4 6h8l4-6v9a8 8 0 0 1-16 0z"/>')},
  akane:{t:'The Illusion Fox',sc:.98,lean:.12,bob:2.5,cad:1.2,jumps:2,jv:960,j2:.9,g:2700,gf:2600,spinD:.4,slide:.7,sqm:.9,fx:'illusion',star:'illu',col:'#ff5a6e',
-  ps:'Kadang musuh menyerang bayangan ilusinya: 20% peluang lolos dari tabrakan',jn:'Kembaran Ilusi',jd:'Memanggil kembaran ilusi 6 detik yang ikut lari & melempar kunai; musuh terkecoh 2.5 detik',jt:2.5,un:'Pawai Seribu Rubah',ud:'Rombongan rubah api ilusi berlari menyapu layar: semua musuh & rintangan lenyap, koin tertarik',sw:'Kunai rubah merah',
+  ps:'Pendiam & licik, suka mempermainkan lawan: 15% peluang lolos dari tabrakan karena musuh menyerang bayangan ilusinya',jn:'Kembaran Ilusi',jd:'Memanggil kembaran ilusi 6 detik yang ikut lari & melempar kunai; musuh terkecoh 2.5 detik',jt:2.5,un:'Pawai Seribu Rubah',ud:'Rombongan rubah api ilusi berlari menyapu layar: semua musuh & rintangan lenyap, koin tertarik',sw:'Kunai ilusi berantai',
   ji:SV_('<path d="M5 3l3 5h8l3-5v8a7 7 0 0 1-14 0z"/>')},
  taro:{t:'The Grappling Scout',sc:1.02,lean:.1,bob:3,cad:1.1,jumps:2,jv:990,j2:.9,g:2800,gf:2800,spinD:.38,slide:.65,sqm:1,fx:'leaf',star:'hook',col:'#9bd06a',
   ps:'Kait otomatis menyelamatkan dari jurang (sekali tiap 12 detik)',jn:'Grapple Swing',jd:'Berayun dengan tali melewati jurang lebar & semua rintangan',jt:.9,un:'Jaring Pemburu',ud:'Tali pengait menjerat tiap musuh di layar, semua jurang dijembatani tali, koin ditarik',sw:'Kait berantai',
@@ -1154,7 +1154,7 @@ function useKawa(why){
 function hurt(){if(UX.length)return;hitAt=dist;
   if(armorT>0){S.rock();puff(p.x+22,p.y-50,10,'#b08a68',150);return}
   if(shieldT>0){shieldT=0;p.inv=.9;S.kawa();for(let i=0;i<20;i++)parts.push({x:p.x+22,y:p.y-46,vx:R(-220,220),vy:R(-220,120),life:.6,max:.6,r:R(3,5),c:'#ff9fc0'});flt(p.x+20,p.y-120,'Perisai!','#ffb3cc',32);return}
-  if(CHR==='akane'&&Math.random()<.2){p.inv=.9;S.dash();for(let i=0;i<3;i++)ghosts.push({x:p.x+22-i*22,y:p.y,life:.45,P:heroPose()});flt(p.x+20,p.y-120,'ILUSI!','#ff8a9a',32);return}
+  if(CHR==='akane'&&Math.random()<.15){p.inv=.9;S.dash();for(let i=0;i<3;i++)ghosts.push({x:p.x+22-i*22,y:p.y,life:.45,P:heroPose()});flt(p.x+20,p.y-120,'ILUSI!','#ff8a9a',32);return}
   if(lives<=1&&p.kawa){useKawa('hit');streak=0;mult=1;return}
   lives--;p.inv=1.4;if(!RM)shake=14;S.hit();vib(40);
   if(streak>=12)flt(W/2,250,'Combo putus','#ff9a9a',32);
