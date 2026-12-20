@@ -1,0 +1,36 @@
+{
+ "name": "Kage Blade",
+ "short_name": "Kage Blade",
+ "description": "Game tarung ninja hack-and-slash: 12 ninja, bos ninja, samurai dan onmyoji, event bulanan. Gratis tanpa iklan.",
+ "lang": "id",
+ "start_url": "./index.html",
+ "scope": "./",
+ "id": "./",
+ "display": "fullscreen",
+ "orientation": "landscape",
+ "background_color": "#050407",
+ "theme_color": "#050407",
+ "categories": [
+  "games"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
