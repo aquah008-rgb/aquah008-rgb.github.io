@@ -1,8 +1,26 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "io.github.aquah008_rgb.kagerun",
-        "sha256_cert_fingerprints": ["C3:2D:65:EE:5D:24:C2:7C:88:19:F3:49:93:E7:D9:F0:AB:93:1C:39:D5:6A:02:6F:11:1F:84:B3:9C:DC:BE:A6"]
-      }
-    }]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.aquah008_rgb.kagerun",
+      "sha256_cert_fingerprints": [
+        "C3:2D:65:EE:5D:24:C2:7C:88:19:F3:49:93:E7:D9:F0:AB:93:1C:39:D5:6A:02:6F:11:1F:84:B3:9C:DC:BE:A6"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.aquah008_rgb.kageblade",
+      "sha256_cert_fingerprints": [
+        "5C:2E:B2:1E:6D:79:80:DE:E2:1D:DD:4A:BF:B9:D3:71:C3:1A:74:C8:7E:67:0A:A4:9F:82:C9:45:52:91:D2:20"
+      ]
+    }
+  }
+]
