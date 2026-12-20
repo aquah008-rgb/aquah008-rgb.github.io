@@ -1920,11 +1920,11 @@ Object.assign(SKP,{springHop:'jump',chainWhirl:'S2f',grapple:'cast',ropeTrap:'ca
 const KIMG={};['run','tails','orb','pil'].forEach(k=>{const im=new Image();im.onload=()=>{KIMG[k]=im};im.src='assets/spr/kit_'+k+'.webp?v=55'});
 ['wave','drag','exp','rise','ring'].forEach(k=>{const im=new Image();im.onload=()=>{KIMG['ren_'+k]=im};im.src='assets/spr/ren_'+k+'.webp?v=58'});
 ['tor','wb','ring','burst'].forEach(k=>{const im=new Image();im.onload=()=>{KIMG['aria_'+k]=im};im.src='assets/spr/aria_'+k+'.webp?v=62'});
-['slash','bolt','x','burst'].forEach(k=>{const im=new Image();im.onload=()=>{KIMG['hay_'+k]=im};im.src='assets/spr/hay_'+k+'.webp?v=66'});
+['slash','bolt','x','burst','light'].forEach(k=>{const im=new Image();im.onload=()=>{KIMG['hay_'+k]=im};im.src='assets/spr/hay_'+k+'.webp?v=66'});
 ['arc','line','puff','moon'].forEach(k=>{const im=new Image();im.onload=()=>{KIMG['kage_'+k]=im};im.src='assets/spr/kage_'+k+'.webp?v=70'});
 ['spike','prison','arc','burst','ring'].forEach(k=>{const im=new Image();im.onload=()=>{KIMG['yuki_'+k]=im};im.src='assets/spr/yuki_'+k+'.webp?v=72'});
 ['bolt','burst','slash','x','drums','strike','pillar','kama'].forEach(k=>{const im=new Image();im.onload=()=>{KIMG['rai_'+k]=im};im.src='assets/spr/rai_'+k+'.webp?v=74'});
-const ARCS={'#9c7bff':['kage_arc',290,330,90,200,-.59,0],'#7fd8ff':['yuki_arc',210,200,180,45,2.234,1],'#9fe4ff':['yuki_arc',210,200,180,45,2.234,1],'#ffe23a':['rai_kama',380,410,200,210,3.05,1]};
+const ARCS={'#3ab8ff':['hay_light',300,240,165,95,2.04,1],'#9c7bff':['kage_arc',290,330,90,200,-.59,0],'#7fd8ff':['yuki_arc',210,200,180,45,2.234,1],'#9fe4ff':['yuki_arc',210,200,180,45,2.234,1],'#ffe23a':['rai_kama',380,410,200,210,3.05,1]};
 const BOLTS={hay_bolt:[285,470.4],rai_bolt:[285,470.4],rai_strike:[343,469.7],rai_pillar:[298,463.8]};
 function drawKOrb(x,y,vx,vy,sc,a){const O=KIMG.orb;if(!O)return false;const fr=Math.floor(G.t*16+x*.01)%4;ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan2(vy,vx)+Math.PI);ctx.scale(sc,sc);ctx.globalAlpha=a==null?1:a;ctx.drawImage(O,fr*165,0,165,75,-35,-37.5,165,75);ctx.globalCompositeOperation='lighter';ctx.globalAlpha*=.35;ctx.drawImage(O,fr*165,0,165,75,-35,-37.5,165,75);ctx.restore();return true}
 function drawPlume(x0,y0,ang,curl,L,Wd,al,ph){const N=16,pts=[];for(let i=0;i<=N;i++){const u=i/N,a=ang+curl*u*u+Math.sin(G.t*4+ph+u*3)*.12*u;const prev=pts[i-1]||{x:x0,y:y0};const st=L/N;pts.push(i?{x:prev.x+Math.cos(a)*st,y:prev.y+Math.sin(a)*st,a}:{x:x0,y:y0,a})}
