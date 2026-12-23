@@ -64,7 +64,7 @@ h1,h2{font-family:Shojumaru,serif;font-weight:400;margin:0;line-height:1.05}
 .item em{position:absolute;top:6px;right:6px;background:#e0322b;font:800 11px Kanit;font-style:normal;padding:2px 6px;border-radius:6px}.item button{width:100%;min-height:36px;padding:4px}
 .tiers{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}.tier{background:#221b2a;border-radius:8px;padding:4px 3px;font-size:10.5px;line-height:1.2;text-align:center;opacity:.55;min-height:52px}.tier b{display:block;font-size:13px;color:#ffd27a}.tier.open{opacity:1;outline:1px solid #f6c64a}.tier.got{opacity:.45;outline:0;text-decoration:line-through}.evt.pass{border-color:#f6c64a}.gem.mc{font:800 44px Kanit;color:#ffd27a;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}.gem.mc small{font-size:12px;letter-spacing:2px}#toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-80px);background:#1b1522;border:1px solid #f6c64a;color:#fff;padding:8px 14px;border-radius:12px;font:600 14px Kanit;z-index:99;transition:transform .3s}#toast.on{transform:translate(-50%,0)}.evt{grid-column:1/-1;background:#17131d;border:1px solid #e0322b;border-radius:12px;padding:8px 10px}.evh{display:flex;gap:10px;align-items:baseline;margin-bottom:4px}.evh i{font-size:12px;opacity:.7;font-style:normal}.evr{display:grid;grid-template-columns:150px 1fr 54px 150px 84px;gap:8px;align-items:center;font-size:13px;padding:3px 0}.evpb{height:8px;background:#2c2534;border-radius:4px;overflow:hidden}.evpb i{display:block;height:100%;background:linear-gradient(90deg,#f6c64a,#e0322b)}.evw{color:#ffd27a;font-size:12px}.evr button{min-height:30px;padding:2px 6px;font-size:13px}.item em.rb{background:#3a6a8a}.item em.rl{background:linear-gradient(#f6c64a,#c98a12);color:#2a1600}.item em.re{background:#e0322b}.item.pk{border-color:#e0322b}
 .sxPet,.sxBg{position:absolute;inset:0;pointer-events:none}
-#shop .in.sx{left:0;top:0;transform:none;width:100%;height:100%;max-height:none;border:0;border-radius:0;padding:0;background:#07050a;text-align:left;overflow:hidden}
+.dlg .in.sx{left:0;top:0;transform:none;width:100%;height:100%;max-height:none;border:0;border-radius:0;padding:0;background:#07050a;text-align:left;overflow:hidden}
 .sxBg{background:linear-gradient(90deg,rgba(6,4,10,.9),rgba(6,4,10,.5) 50%,rgba(6,4,10,.92)),linear-gradient(transparent 60%,rgba(6,4,10,.9)),url(assets/bg/b5.webp) center/cover}
 .sxPet i{position:absolute;top:-20px;width:11px;height:8px;background:#ffb6d3;border-radius:80% 0 80% 0;opacity:.7;animation:sxpet 10s linear infinite}
 @keyframes sxpet{to{transform:translate(-160px,600px) rotate(600deg)}}
@@ -117,6 +117,21 @@ h1,h2{font-family:Shojumaru,serif;font-weight:400;margin:0;line-height:1.05}
 #shop .evpb{height:11px;border:1px solid #4a3e58;border-radius:6px;background:#1a1420}#shop .evpb i{background:linear-gradient(90deg,#b8801e,#ffd24a)}
 #shop .evr button.gold{background:linear-gradient(#fff0b0,#f0c050 45%,#b8801e);color:#3a2000;border:1px solid #fff3c0}
 #shop .note{grid-column:1/-1;color:#d8c8b0;font-size:12px;text-align:center}
+.gyStage{position:absolute;left:0;top:0;bottom:0;width:300px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 10px 14px;background:radial-gradient(70% 55% at 50% 52%,var(--c,#7a1418),transparent 72%);border-right:1px solid rgba(201,160,64,.35)}
+.gyStage::before{content:'';position:absolute;left:30px;right:30px;bottom:118px;height:26px;border-radius:50%;background:radial-gradient(rgba(255,220,140,.45),transparent 70%)}
+.gyStage img{position:absolute;bottom:128px;left:50%;height:300px;transform:translateX(-50%);filter:drop-shadow(0 0 20px var(--c,#f33)) drop-shadow(0 8px 8px rgba(0,0,0,.7));animation:gybob 3s ease-in-out infinite}
+@keyframes gybob{50%{transform:translateX(-50%) translateY(-6px)}}
+.gyStage .gyN{position:relative;font:400 30px Shojumaru,serif;color:#ffe9a0;text-shadow:0 2px 0 #3a1a00,0 0 14px rgba(246,198,74,.4);line-height:1}
+.gyStage .gyS{position:relative;font:700 13px Kanit;color:#e8d8c0;margin:2px 0 8px;text-align:center}
+.gyStage .gyNav{position:relative;display:flex;gap:8px;width:100%}
+.gyStage .gyNav button{flex:1;min-height:38px;border-radius:8px;background:linear-gradient(#2a2232,#16111c);border:1px solid #c9a040;color:#ffd27a;font:800 15px Kanit}
+.gyStage .gyNav button.gyLk{flex:2;background:linear-gradient(#c4282a,#7a1014);color:#fff3c8}
+.gyStage .gyEl{position:absolute;top:12px;left:12px;background:rgba(10,6,14,.75);border:1px solid #c9a040;border-radius:6px;padding:2px 8px;font:700 12px Kanit;color:#ffd27a}
+#skins .gyTop,#skins .gyRib,#skins .gyBody{left:312px}
+#skins .items{grid-template-columns:repeat(3,1fr);gap:12px}
+#skins .sc{height:262px;cursor:pointer}
+#skins .sc.pv{outline:3px solid #ffe9a0;outline-offset:-3px;box-shadow:0 0 22px rgba(246,198,74,.55)}
+.sc .accA{position:absolute;left:50%;top:24px;transform:translateX(-50%);width:150px;height:150px;object-fit:contain;z-index:1}
 .lim{grid-column:1/-1;display:flex;align-items:stretch;gap:10px;background:linear-gradient(100deg,#2a0d10,#3a1216 55%,#1a0a0c);border:2px solid #8a5a1a;border-radius:12px;padding:10px 12px;position:relative;overflow:hidden;min-height:150px}
 .lim.mc{background:linear-gradient(100deg,#111a2a,#1a2538 60%,#0e1420)}
 .lim .lt{flex:1;display:flex;flex-direction:column;gap:3px;z-index:1}
@@ -153,14 +168,19 @@ h1,h2{font-family:Shojumaru,serif;font-weight:400;margin:0;line-height:1.05}
  <small>v0.54 · Poster & potret karakter buatan pengguna · Latar dari Kage Run</small>
  <div id="ryoTop" style="display:none"></div>
 </div>
-<div id="settings" class="scr dlg"><div class="in"><h2>Pengaturan</h2><div class="row"><button class="ghost" id="bSnd">Suara: nyala</button><button class="ghost" id="bFull">Layar penuh</button><button class="ghost" id="bGfx">Grafis: Anime</button><button class="ghost" id="bGore">Darah: Nyala</button></div><p class="note">Kage Blade <b>gratis</b> di Google Play · tanpa iklan. Hidup lagi Rp1.000 · skin biasa 5.000 Ryo · skin event Rp2.000 · skin limited Hayate, Kohaku, Kuroma Rp10.000 (diskon 50% jadi Rp5.000 selama event 60 hari, skin langsung membuka hero) · Kartu Bulanan Rp5.000 · Tiket Event Rp25.000 · Paket Legenda Rp49.000.</p><div class="row"><button class="main" data-close="settings">Tutup</button></div></div></div>
+<div id="settings" class="scr dlg"><div class="in"><h2>Pengaturan</h2><div class="row"><button class="ghost" id="bSnd">Suara: nyala</button><button class="ghost" id="bFull">Layar penuh</button><button class="ghost" id="bGfx">Grafis: Anime</button><button class="ghost" id="bGore">Darah: Nyala</button></div><p class="note">Kage Blade <b>gratis</b> di Google Play · tanpa iklan. Hidup lagi Rp1.000 · skin biasa 5.000 Ryo · skin event Rp2.000 · skin limited Hayate, Kohaku, Kuroma Rp10.000 (diskon 50% jadi Rp5.000 selama event 60 hari, skin langsung membuka hero) · Kartu Bulanan Rp5.000 · Tiket Event Rp25.000.</p><div class="row"><button class="main" data-close="settings">Tutup</button></div></div></div>
 <div id="shop" class="scr dlg"><div class="in sx"><div class="sxBg"></div><div class="sxPet"><i style="left:12%;animation-delay:-1s"></i><i style="left:34%;animation-delay:-5s"></i><i style="left:58%;animation-delay:-3s"></i><i style="left:76%;animation-delay:-7s"></i><i style="left:90%;animation-delay:-2s"></i></div>
  <div class="sxTop"><div class="sxT"><b>TOKO</b><i id="shopSub">KAGE BLADE · TOKO NINJA</i></div><div class="sxCur"><span id="shopRyo"></span><span class="kr" id="shopKris"></span></div></div>
  <div class="sxRib" id="shopRib"></div>
  <div class="sxBody" id="shopBody"><div id="shopList" class="items"></div></div>
  <div class="tabs sxTabs"><button data-t="paket">Paket</button><button data-t="misi">Misi</button><button data-t="ninja">Ninja</button><button data-t="skin">Skin</button><button data-t="kris">Kristal</button><button data-t="event">Event</button><button class="sxX" data-close="shop" aria-label="Tutup"><span>✕</span></button></div></div></div>
 <div id="pay" class="scr dlg"><div class="in"><h2>Beli</h2><p id="payT"></p><p class="note">Pembayaran lewat Google Play aktif setelah game dirilis sebagai aplikasi Android. Sekarang masih <b>mode uji</b>: barang ditambahkan tanpa bayar.</p><div class="row"><button class="gold" id="payOk">Tambahkan (mode uji)</button><button class="ghost" data-close="pay">Batal</button></div></div></div>
-<div id="skins" class="scr dlg"><div class="in wide"><div class="dh"><h2>Gaya · <span id="skHero"></span></h2><span class="kr" id="skKris"></span><button class="ghost x" data-close="skins">✕</button></div><div class="tabs" id="gyTabs"><button data-g="skin">Skin</button><button data-g="acc">Aksesoris</button></div><div id="skList" class="items"></div><p class="note" id="gyNote"></p></div></div>
+<div id="skins" class="scr dlg"><div class="in sx gy"><div class="sxBg"></div><div class="sxPet"><i style="left:20%;animation-delay:-2s"></i><i style="left:46%;animation-delay:-6s"></i><i style="left:70%;animation-delay:-4s"></i></div>
+ <div class="gyStage" id="gyStage"></div>
+ <div class="sxTop gyTop"><div class="sxT"><b>GAYA</b><i>SKIN &amp; AKSESORIS NINJA</i></div><div class="sxCur"><span id="gyRyo"></span><span class="kr" id="skKris"></span></div></div>
+ <div class="sxRib gyRib" id="gyRib"></div>
+ <div class="sxBody gyBody"><div id="skList" class="items"></div><p class="note" id="gyNote"></p></div>
+ <div class="tabs sxTabs" id="gyTabs"><button data-g="skin">Skin</button><button data-g="acc">Aksesoris</button><button data-shop="skin">Toko Skin</button><button class="sxX" data-close="skins" aria-label="Tutup"><span>✕</span></button></div><span id="skHero" hidden></span></div></div>
 <div id="event" class="scr dlg"><div class="in wide"><div class="dh"><h2>Kalender Event</h2><button class="ghost x" data-close="event">✕</button></div><div id="evList"></div></div></div>
 <div id="spop" class="scr dlg"><div class="in wide"><div class="dh"><h2 id="spT" style="font-size:28px"></h2><button class="ghost x" data-close="spop">✕</button></div>
  <div class="sp2"><div><p id="spBoss" style="opacity:.8"></p><div class="hero"><img id="spHero" alt=""><b id="spHn"></b><button class="ghost" id="spChg">Ganti Ninja</button></div><p id="spStory" class="note"></p></div>
@@ -2906,7 +2926,7 @@ function evActive(ev,d){d=d||new Date();if(ev.y&&d.getFullYear()!==ev.y)return f
 function evEnd(ev){const d=new Date(),y=d.getFullYear();let e=new Date(y,ev.to[0]-1,ev.to[1],23,59,59);if(e<d)e=new Date(y+1,ev.to[0]-1,ev.to[1],23,59,59);return e}
 function evNext(ev){const d=new Date(),y=d.getFullYear();let s=new Date(ev.y||y,ev.from[0]-1,ev.from[1]);if(s<d&&!ev.y)s=new Date(y+1,ev.from[0]-1,ev.from[1]);return s}
 const activeEvents=()=>EVENTS.filter(e=>evActive(e));
-const skinOf=id=>{const k=save.skin&&save.skin[id];return k&&SKINS[k]&&(!SKINS[k].hero||SKINS[k].hero===id)&&save.skins&&save.skins[k]?k:null};
+const skinOf=id=>{const k=save.skin&&save.skin[id];return k&&SKINS[k]&&!SKINS[k].old&&(!SKINS[k].hero||SKINS[k].hero===id)&&save.skins&&save.skins[k]?k:null};
 function skinSpr(k,R){const sp=SKINS[k].spr;if(!sp||!R.fimg)return null;const suf=R.fimg.slice(R.fimg.lastIndexOf('_'));if(suf==='_f'&&SPF[sp]&&SPF[sp].ok&&SPF[sp][R.fi])return[SPF[sp][R.fi],SPI[sp+'_f']];if(suf==='_r'&&SPRUN[sp]&&SPRUN[sp].ok){const L=SPRUN[sp].length,o=R.fa&&R.fa.length||L,i=Math.min(L-1,Math.floor(R.fi*L/o));return[SPRUN[sp][i],SPI[sp+'_r']]}return null}
 const SKC=new WeakMap();
 function skinImg(src,k){if(!src||!(src.naturalWidth||src.width))return src;let m=SKC.get(src);if(!m){m={};SKC.set(src,m)}if(m[k])return m[k];
@@ -3002,7 +3022,7 @@ function wpnOf(id){return null}
 function accOf(id){const k=(save.acc||{})[id];return k&&ACCS[k]&&ownA(k)?ACCS[k]:null}
 const giveW=k=>{(save.wown=save.wown||{})[k]=1;(save.wpn=save.wpn||{})[save.sel]=k};
 const giveA=k=>{(save.aown=save.aown||{})[k]=1;(save.acc=save.acc||{})[save.sel]=k};
-const giveS=k=>{(save.skins=save.skins||{})[k]=1;(save.skin=save.skin||{})[save.sel]=k};
+const giveS=k=>{(save.skins=save.skins||{})[k]=1;(save.skin=save.skin||{})[SKINS[k].hero||save.sel]=k};
 /* efek senjata saat kena & aura di tangan */
 function wHit(e,W){if(G.t-(G._wht||0)<.045)return;G._wht=G.t;const x=e.x,y=e.y-60*e.sc,f=W.fx;
  if(f==='blood'){burst(x,y,12,'#a0000c',420,'dot',700,4);burst(x,y,6,W.c,260,'ember',0,5)}
@@ -3059,7 +3079,7 @@ const prvS=k=>k&&SKINS[k].card?`<img src="assets/card/${SKINS[k].card}.webp">`:`
 function evItems(e){return{w:'ev_'+e.id,a:'ev_'+e.id,s:e.skin}}
 function buildShop(){
  SHOP.passes=activeEvents().map(e=>({id:'pass_'+e.id,n:'Tiket Event '+e.n,p:'Rp25.000',give:()=>{evProg(e).pass=1}}));
- SHOP.skin=Object.keys(SKINS).filter(k=>SKINS[k].r!=='e'&&SKINS[k].r!=='x'&&!SKINS[k].lim).map(k=>({id:'s_'+k,n:SKINS[k].n,p:PRICE.skin,ryo:PRICE.skinRyo,img:()=>prvS(k),own:()=>ownS(k),give:()=>giveS(k)}));
+ SHOP.skin=Object.keys(SKINS).filter(k=>SKINS[k].spr&&!SKINS[k].lim&&!SKINS[k].old).map(k=>({id:'s_'+k,n:SKINS[k].n,p:PRICE.skin,ryo:PRICE.skinRyo,img:()=>prvS(k),own:()=>ownS(k),give:()=>giveS(k)}));
  SHOP.senjata=[];void Object.keys(WPS).filter(k=>WPS[k].r!=='e'&&WPS[k].r!=='x').map(k=>({id:'w_'+k,n:WPS[k].n,p:PRICE.wpn,img:()=>`<img src="${prvW(k)}">`,own:()=>ownW(k),give:()=>giveW(k)}));
  const ev=activeEvents();SHOP.event=[];
  for(const e of ev){const I=evItems(e);
@@ -3093,8 +3113,7 @@ function passHTML(){return activeEvents().map(e=>{const P=evProg(e),ep=P.ep||0,t
   <div class="row" style="margin:6px 0 0;justify-content:flex-start">${P.pass?`<button class="gold" data-pclaim="${e.id}" ${ready?'':'disabled'}>${ready?'Ambil hadiah':'Main terus untuk naik tingkat'}</button>`:`<button class="gold" data-buy="pass_${e.id}">Buka Tiket · Rp25.000</button><i style="font-size:12px;opacity:.7;align-self:center">Hadiah tingkat yang sudah tercapai langsung bisa diambil.</i>`}</div></div>`}).join('')}
 function buildPaket(){SHOP.paket=[
  {id:'mcard',n:'Kartu Bulanan (30 Hari)',p:'Rp5.000',own:()=>mcardLeft()>3,give:()=>{const M=save.mcard=save.mcard||{};M.until=Math.max(Date.now(),M.until||0)+30*864e5;M.last=null;save.ryo+=MC.now[0];save.kris=KRIS()+MC.now[1]}},
- ...LIM.list.map(L=>({id:'lim_'+L.h,n:'Skin '+SKINS[L.s].n,p:limPrice(),lim:L,img:()=>`<img src="assets/card/${SKINS[L.s].card}.webp">`,own:()=>ownS(L.s),give:()=>{giveS(L.s);save.own[L.h]=1;(save.skin=save.skin||{})[L.h]=L.s}})),
- {id:'legenda',n:'Paket Legenda: skin Kaisar Naga + Sayap Naga Emas',p:'Rp49.000',pk:1,img:()=>prvS('kaisarnaga'),own:()=>ownS('kaisarnaga')&&ownA('sayapnaga'),give:()=>{giveS('kaisarnaga');giveA('sayapnaga')}}];
+ ...LIM.list.map(L=>({id:'lim_'+L.h,n:'Skin '+SKINS[L.s].n,p:limPrice(),lim:L,img:()=>`<img src="assets/card/${SKINS[L.s].card}.webp">`,own:()=>ownS(L.s),give:()=>{giveS(L.s);save.own[L.h]=1;(save.skin=save.skin||{})[L.h]=L.s}}))];
  SHOP.ninja=HEROES.filter(h=>h.id!=='ren').map(h=>{const L=LIM.list.find(x=>x.h===h.id),own=()=>!!save.own[h.id];
   if(L)return{id:'lim_'+h.id,n:h.name+' · lewat skin limited',p:'Skin '+limPrice(),own,img:()=>`<img src="assets/card/${h.id}.webp">`,give:()=>{}};
   if(HMIS[h.id])return{id:'m_'+h.id,n:h.name+' · '+HMIS[h.id].n,p:HMIS[h.id].ok()?'Ambil (misi selesai)':'Misi',mis:h.id,own,img:()=>`<img src="assets/card/${h.id}.webp">`};
@@ -3102,6 +3121,7 @@ function buildPaket(){SHOP.paket=[
  SHOP.misi=[]}
 function shopItems(){buildShop();buildPaket();return[...SHOP.paket,...SHOP.kris,...SHOP.ninja,...SHOP.skin,...SHOP.senjata,...SHOP.event,...SHOP.passes]}
 let shopTab='paket';
+['nagaemas','abadi','malam','gurun','giokhijau','perakbulan','darahoni','kaisarnaga'].forEach(k=>{if(SKINS[k])SKINS[k].old=1});
 /* ---------- v1.01: skin limited 60 hari, misi harian/mingguan, akses hero baru ---------- */
 const LIM={from:new Date(2026,11,23),days:60,base:'Rp10.000',sale:'Rp5.000',list:[
  {h:'hayate',s:'prismaperak',fx:'Halo kristal berputar · tebasan cahaya dimensi'},
@@ -3150,8 +3170,6 @@ function sxPaket(){const on=limOn(),act=mcardLeft()>0,rd=mcardReady();
   sub:`Langsung <span class="hl">${rp(MC.now[0])} Ryo + ${MC.now[1]} Kristal</span><br>Klaim harian <span class="hl">${rp(MC.day[0])} Ryo + ${MC.day[1]} Kristal</span> selama 30 hari<br>Rajin klaim + misi = cukup untuk <span class="hl">2 hero + 1 skin pilihan</span>`,price:'Rp5.000',
   btns:`${act?`<button class="gbtn${rd?' green':''}" data-mclaim="1" ${rd?'':'disabled'}>${rd?'KLAIM HARI INI':'SUDAH DIKLAIM HARI INI'}</button>`:''}${mcardLeft()>3?'':`<button class="gbtn" data-buy="mcard">${act?'PERPANJANG':'BELI SEKARANG'}</button>`}`});
  for(const L of LIM.list){const S=SKINS[L.s],own=ownS(L.s);h+=sxCard({c:SXC[L.h],...skinArt(L.s),rib:on?'-50%':'',tag:own?'MILIKMU':on?'SISA '+limLeft()+' HARI':'LIMITED',tagOwn:own,name:'Skin '+S.n.split(' · ')[0],sub:`Langsung membuka hero <span class="hl">${HB[L.h].name}</span><br>${L.fx}`,strike:on?LIM.base:'',price:limPrice(),btn:own?'DIMILIKI':'BELI SEKARANG',attr:`data-buy="lim_${L.h}"`,dis:own})}
- const lg=SHOP.paket.find(x=>x.id==='legenda'),lo=lg.own();
- h+=sxCard({c:'#9a7a10',art:heroArt(save.sel),artF:SKINS.kaisarnaga.f,rib:'LEGENDA',ribG:1,tag:lo?'MILIKMU':'',tagOwn:lo,name:'Paket Legenda',sub:'Skin Kaisar Naga + Sayap Naga Emas',price:'Rp49.000',btn:lo?'DIMILIKI':'BELI',attr:'data-buy="legenda"',dis:lo});
  return h}
 function sxNinja(){const card=(h,o)=>sxCard(Object.assign({c:SXC[h.id],art:heroArt(h.id),name:h.name,sub:h.title+' · '+h.el},o));const own=id=>!!save.own[id];
  const pick=h=>({tag:'MILIKMU',tagOwn:1,btn:save.sel===h.id?'DIPAKAI':'PAKAI',cls:'green',attr:`data-pick="${h.id}"`,dis:save.sel===h.id});
@@ -3160,46 +3178,58 @@ function sxNinja(){const card=(h,o)=>sxCard(Object.assign({c:SXC[h.id],art:heroA
  o+=`<div class="sxH">HERO SKIN LIMITED${limOn()?' · DISKON 50%':''}</div>`+LIM.list.map(L=>{const h=HB[L.h];return own(L.h)?card(h,pick(h)):card(h,{rib:limOn()?'-50%':'',tag:limOn()?'SISA '+limLeft()+' HARI':'LIMITED',sub:'Didapat dari skin '+SKINS[L.s].n.split(' · ')[0],strike:limOn()?LIM.base:'',price:limPrice(),btn:'BELI SKIN',attr:`data-buy="lim_${L.h}"`})}).join('');
  o+=`<div class="sxH">BELI DENGAN RYO</div>`+HEROES.filter(h=>h.id!=='ren'&&!HMIS[h.id]&&!LIM.list.some(L=>L.h===h.id)).map(h=>own(h.id)?card(h,pick(h)):card(h,{price:'Ryo '+rp(h.price),btn:'BELI',attr:`data-buy="h_${h.id}"`,dis:save.ryo<h.price})).join('');
  return o}
-function sxSkin(){return SHOP.skin.map(it=>{const k=it.id.slice(2),S=SKINS[k],o=it.own();return sxCard({c:S.c||'#5a1418',...skinArt(k),tag:o?'MILIKMU':S.hero?'KHUSUS '+HB[S.hero].name.toUpperCase():'SEMUA NINJA',tagOwn:o,name:S.n.split(' · ')[0],sub:S.hero?'Skin '+HB[S.hero].name:'Bisa dipakai semua ninja',price:o?'':'Ryo '+rp(it.ryo),btn:o?'DIMILIKI':'BELI',attr:`data-buy="${it.id}"`,dis:o||save.ryo<it.ryo})}).join('')}
+function sxSkin(){const on=limOn();let h=`<div class="sxH">SKIN LIMITED${on?' · DISKON 50% · SISA '+limLeft()+' HARI':''} · LANGSUNG DAPAT HERO</div>`;
+ h+=LIM.list.map(L=>{const S=SKINS[L.s],o=ownS(L.s);return sxCard({c:SXC[L.h],...skinArt(L.s),rib:on?'-50%':'',tag:o?'MILIKMU':'KHUSUS '+HB[L.h].name.toUpperCase(),tagOwn:o,name:S.n.split(' · ')[0],sub:'Skin '+HB[L.h].name+' · '+L.fx,strike:on&&!o?LIM.base:'',price:o?'':limPrice(),btn:o?'DIMILIKI':'BELI SEKARANG',attr:`data-buy="lim_${L.h}"`,dis:o})}).join('');
+ h+=`<div class="sxH">SKIN KARAKTER · 5.000 RYO</div>`;
+ h+=SHOP.skin.map(it=>{const k=it.id.slice(2),S=SKINS[k],o=it.own(),hv=save.own[S.hero];return sxCard({c:SXC[S.hero]||S.c,...skinArt(k),tag:o?'MILIKMU':'KHUSUS '+HB[S.hero].name.toUpperCase(),tagOwn:o,name:S.n.split(' · ')[0],sub:'Skin '+HB[S.hero].name+(hv?'':' · butuh hero '+HB[S.hero].name),price:o?'':'Ryo '+rp(it.ryo),btn:o?'DIMILIKI':hv?'BELI':'BUTUH HERO',attr:hv?`data-buy="${it.id}"`:'data-t="ninja"',dis:o||(hv&&save.ryo<it.ryo)})}).join('');
+ return h}
 function sxKris(){return SHOP.kris.map(it=>sxCard({c:'#1a5a8a',artH:'<div class="gemA">◆</div>',tag:'TANPA IKLAN',name:'1.000 Kristal',sub:'= 100 kali hidup lagi (10 Kristal sekali)',price:it.p,btn:'BELI',attr:`data-buy="${it.id}"`})).join('')}
 function sxEvent(){let h=passHTML()+evTaskHTML();h+=SHOP.event.map(it=>{const k=it.id.slice(2),S=SKINS[k],o=it.own();return sxCard({c:S.c||'#8a1418',...skinArt(k),rib:'EVENT',tag:o?'MILIKMU':'',tagOwn:o,name:S.n,sub:'Skin event · semua ninja',price:it.p,btn:o?'DIMILIKI':'BELI',attr:`data-buy="${it.id}"`,dis:o})}).join('');
  if(!activeEvents().length){const nx=EVENTS.map(e=>({e,n:evNext(e)})).sort((a,b)=>a.n-b.n)[0];h=`<p class="note">Belum ada event yang berlangsung. Event berikutnya: <b>${nx.e.n}</b> mulai ${nx.n.toLocaleDateString('id-ID',{day:'numeric',month:'long'})}.</p>`}return h}
 const SXRIB={paket:()=>[limOn()?`EVENT SKIN LIMITED · DISKON 50% · SISA ${limLeft()} HARI`:'SKIN LIMITED · HAYATE · KOHAKU · KUROMA','Beli skin limited langsung membuka hero-nya · Kartu Bulanan untuk Ryo harian'],
  misi:()=>['MISI HARIAN & MINGGUAN','Kumpulkan Ryo untuk beli hero dan skin · buka Aria dan Taro gratis'],ninja:()=>['PILIH NINJA','Ren gratis · Aria & Taro dari misi · Hayate, Kohaku, Kuroma dari skin limited · lainnya pakai Ryo'],
- skin:()=>['TOKO SKIN NINJA','Semua skin dibeli dengan Ryo · 5.000 Ryo per skin'],kris:()=>['KRISTAL','Untuk hidup lagi saat kalah · tanpa iklan'],event:()=>['EVENT MUSIMAN','Tugas event, Tiket Event, dan skin event']};
+ skin:()=>['TOKO SKIN NINJA','Skin karakter asli · skin limited langsung membuka hero · skin lain 5.000 Ryo'],kris:()=>['KRISTAL','Untuk hidup lagi saat kalah · tanpa iklan'],event:()=>['EVENT MUSIMAN','Tugas event, Tiket Event, dan skin event']};
 function shopScr(tab){if(tab)shopTab=tab;if(shopTab==='senjata')shopTab='paket';buildShop();buildPaket();dlg('shop');[...document.querySelectorAll('#shop .tabs button')].forEach(b=>b.classList.toggle('sel',b.dataset.t===shopTab));
  $('shopKris').textContent=fmtKris();$('shopRyo').textContent='Ryo '+rp(save.ryo);const R=SXRIB[shopTab]();$('shopRib').innerHTML=R[0]+`<i>${R[1]}</i>`;
  $('shopList').innerHTML=({paket:sxPaket,misi:misHTML,ninja:sxNinja,skin:sxSkin,kris:sxKris,event:sxEvent}[shopTab]||sxPaket)()}
 function buy(id){const it=shopItems().find(x=>x.id===id);if(!it)return;
  if(it.mis){if(HMIS[it.mis].ok()){save.own[it.mis]=1;persist();sfx('win');toast(HB[it.mis].name+' bergabung!');shopScr();hubRefresh()}else toast('Selesaikan misi dulu: '+HMIS[it.mis].n);return}
- if(it.ryo){if(save.ryo<it.ryo){toast('Ryo kurang: perlu '+it.ryo.toLocaleString('id-ID')+' Ryo');return}save.ryo-=it.ryo;it.give();persist();sfx('coin');toast(it.n+' dibeli');shopScr();hubRefresh();if(G.mode==='heroes')heroesScr();return}
- $('payT').textContent=it.n+' · '+it.p;$('payOk').onclick=()=>{it.give();persist();dlg('pay',false);sfx('coin');shopScr();hubRefresh();if(G.mode==='heroes')heroesScr()};dlg('pay')}
+ if(it.ryo){if(save.ryo<it.ryo){toast('Ryo kurang: perlu '+it.ryo.toLocaleString('id-ID')+' Ryo');return}save.ryo-=it.ryo;it.give();persist();sfx('coin');toast(it.n+' dibeli');if($('shop').classList.contains('on'))shopScr();if($('skins').classList.contains('on'))skinScr();hubRefresh();if(G.mode==='heroes')heroesScr();return}
+ $('payT').textContent=it.n+' · '+it.p;$('payOk').onclick=()=>{it.give();persist();dlg('pay',false);sfx('coin');if($('shop').classList.contains('on'))shopScr();if($('skins').classList.contains('on'))skinScr();hubRefresh();if(G.mode==='heroes')heroesScr()};dlg('pay')}
 let gyTab='skin';
-function skinScr(tab){if(tab)gyTab=tab;if(gyTab==='wpn')gyTab='skin';dlg('skins');const h=HB[save.sel],ev=activeEvents();save.skins=save.skins||{};
+const isEvS=k=>EVENTS.some(e=>e.skin===k);
+function gyHeroes(){return HEROES.filter(h=>save.own[h.id]).map(h=>h.id)}
+function skinScr(tab){if(tab){gyTab=tab;G.gyPv=null}if(gyTab==='wpn')gyTab='skin';dlg('skins');save.skins=save.skins||{};const id=save.sel,h=HB[id],cur=skinOf(id),ev=activeEvents();
  [...document.querySelectorAll('#gyTabs button')].forEach(b=>b.classList.toggle('sel',b.dataset.g===gyTab));
- $('skHero').textContent=h.name;$('skKris').textContent=fmtKris();
- const card=(img,lbl,btn,sel,r)=>`<div class="item${sel?' sel':''}">${img}<b>${lbl}</b>${r==='e'?`<em class="re">EVENT</em>`:''}${btn}</div>`;
+ $('skHero').textContent=h.name;$('skKris').textContent=fmtKris();$('gyRyo').textContent='Ryo '+rp(save.ryo);
+ const pvK=G.gyPv!==undefined&&G.gyPv!==null?G.gyPv:cur,pvS=pvK?SKINS[pvK]:null,A=pvK?skinArt(pvK):{art:heroArt(id)},col=SXC[id];
+ const list=gyHeroes(),ix=list.indexOf(id);
+ $('gyStage').style.setProperty('--c',col);
+ $('gyStage').innerHTML=`<em class="gyEl">${h.el} · ${h.title}</em><img src="${A.art}" style="${A.artF?'filter:'+A.artF+' drop-shadow(0 0 20px '+col+')':''}" alt=""><div class="gyN">${h.name}</div><div class="gyS">${pvS?pvS.n.split(' · ')[0]:'Kostum Asli'}${pvK&&pvK!==cur?' · pratinjau':''}</div>
+  <div class="gyNav"><button data-hnav="-1" ${list.length<2?'disabled':''}>◀</button><button class="gyLk" data-hnav="0">${pvK===cur?'DIPAKAI':'PAKAI INI'}</button><button data-hnav="1" ${list.length<2?'disabled':''}>▶</button></div>`;
  let html='';
- if(gyTab==='skin'){const cur=skinOf(h.id),evS=ev.map(e=>e.skin);
-  html=card(prvS(''),'Asli',`<button class="${cur?'ghost':'gold'}" data-wear="">${cur?'Pakai':'Dipakai'}</button>`,!cur);
-  for(const k in SKINS){const S=SKINS[k],own=save.skins[k];if(S.hero&&S.hero!==h.id)continue;const evOn=evS.includes(k),e=EVENTS.find(x=>x.skin===k);let btn;
-   if(own)btn=`<button class="${cur===k?'gold':'ghost'}" data-wear="${k}">${cur===k?'Dipakai':'Pakai'}</button>`;
-   else if(S.r==='x')btn=`<button class="gold" data-shop="paket">Paket Legenda</button>`;
-   else if(S.lim)btn=`<button class="gold" data-shop="paket">Limited · ${limPrice()}</button>`;
-   else if(S.r!=='e')btn=`<button class="gold" data-shop="skin">${PRICE.skin}</button>`;
-   else if(evOn)btn=`<button class="gold" data-shop="event">${PRICE.skinEv}</button>`;
-   else{const n=e?evNext(e):null;btn=`<button class="ghost" disabled>${e?e.n+(n?' · '+n.getDate()+'/'+(n.getMonth()+1):''):'—'}</button>`}
-   html+=card(prvS(k),S.n,btn,cur===k,S.r)}
-  $('gyNote').textContent='Skin biasa 5.000 Ryo · skin limited ada di Toko › Paket · skin event Rp2.000 selama event.'}
- else{const isW=gyTab==='wpn',D=isW?WPS:ACCS,cur=((isW?save.wpn:save.acc)||{})[h.id],own=isW?ownW:ownA,pv=isW?prvW:prvA,at=isW?'data-wwear':'data-awear';
-  html=card(`<div class="gem" style="font-size:40px;color:#8a7f96">—</div>`,isW?'Tebasan asli':'Tanpa aksesoris',`<button class="${cur?'ghost':'gold'}" ${at}="">${cur?'Pakai':'Dipakai'}</button>`,!cur);
-  for(const k in D){const I=D[k],o=own(k),evOn=I.ev&&ev.some(e=>e.id===I.ev);if(isW&&I.r==='e'&&!o&&!evOn)continue;
-   const btn=o?`<button class="${cur===k?'gold':'ghost'}" ${at}="${k}">${cur===k?'Dipakai':'Pakai'}</button>`:isW?(I.r==='x'?`<button class="gold" data-shop="paket">Paket Legenda</button>`:`<button class="gold" data-shop="${I.r==='e'?'event':'senjata'}">${PRICE.wpn}</button>`):`<button class="ghost" disabled style="font-size:12px">${accSource(k)}</button>`;
-   html+=card(`<img src="${pv(k)}">`,I.n,btn,cur===k,I.r)}
-  $('gyNote').textContent=isW?'Senjata mengubah warna tebasan, aura di tangan, dan efek kena. Dipakai per ninja.':'Aksesoris tidak dijual: dapatkan dari tugas event (menu Toko → Event). Dipakai per ninja.'}
+ if(gyTab==='skin'){
+  const mine=Object.keys(SKINS).sort((a,b)=>(SKINS[b].hero?1:0)-(SKINS[a].hero?1:0)).filter(k=>{const S=SKINS[k];if(S.old)return false;if(S.hero)return S.hero===id;if(isEvS(k))return save.skins[k]||ev.some(e=>e.skin===k);return false});
+  const st=(k,own)=>{if(own)return{btn:cur===k?'DIPAKAI':'PAKAI',cls:'green',attr:`data-wear="${k}"`,dis:cur===k};const S=SKINS[k],L=LIM.list.find(x=>x.s===k);
+   if(L)return{btn:'BELI SEKARANG',attr:`data-buy="lim_${L.h}"`,price:limPrice(),strike:limOn()?LIM.base:'',rib:limOn()?'-50%':''};
+   if(isEvS(k))return{btn:'TOKO EVENT',attr:'data-shop="event"',price:PRICE.skinEv,rib:'EVENT'};
+   return{btn:'BELI',attr:`data-buy="s_${k}"`,price:'Ryo '+rp(PRICE.skinRyo),dis:save.ryo<PRICE.skinRyo}};
+  html+=`<div class="sc${(pvK||'')===''?' pv':''}" data-pv="" style="--c:${col}"><img class="scA" src="${heroArt(id)}" style="filter:drop-shadow(0 0 16px ${col})" alt=""><em class="scT${cur?'':' own'}">${cur?'ASLI':'DIPAKAI'}</em><div class="scI"><b>Kostum Asli</b><i>Gaya bawaan ${h.name}</i><div class="scP"></div><button class="gbtn ${cur?'green':''}" data-wear="" ${cur?'':'disabled'}>${cur?'PAKAI':'DIPAKAI'}</button></div></div>`;
+  for(const k of mine){const S=SKINS[k],own=!!save.skins[k],o=st(k,own);html+=sxCard(Object.assign({c:S.hero?col:S.c,...skinArt(k),tag:own?'MILIKMU':isEvS(k)?'SKIN EVENT':'SKIN '+h.name.toUpperCase(),tagOwn:own,name:S.n.split(' · ')[0],sub:isEvS(k)?'Skin event · semua ninja':'Skin karakter '+h.name},o)).replace('<div class="sc','<div data-pv="'+k+'" class="sc'+(pvK===k?' pv':''))}
+  if(!mine.length)html+=`<p class="note">${h.name} belum punya skin karakter. Skin baru akan ditambahkan nanti.</p>`;
+  $('gyRib').innerHTML=`SKIN ${h.name.toUpperCase()}<i>Ketuk kartu untuk pratinjau · ◀ ▶ ganti ninja</i>`;
+  $('gyNote').textContent='Skin karakter mengganti gambar ninja di pertarungan, lengkap dengan aura khususnya.'}
+ else{const curA=(save.acc||{})[id];
+  html=`<div class="sc" style="--c:#3a2a4a"><div class="gemA" style="color:#8a7f96;text-shadow:none;font-size:80px;top:50px">—</div><em class="scT${curA?'':' own'}">${curA?'':'DIPAKAI'}</em><div class="scI"><b>Tanpa Aksesoris</b><i>Lepas aksesoris</i><div class="scP"></div><button class="gbtn green" data-awear="" ${curA?'':'disabled'}>${curA?'PAKAI':'DIPAKAI'}</button></div></div>`;
+  for(const k in ACCS){const I=ACCS[k],o=ownA(k);if(I.r==='x'&&!o)continue;html+=sxCard({c:I.c||'#5a3a7a',artH:`<img class="accA" src="${prvA(k)}" alt="">`,tag:o?'MILIKMU':'',tagOwn:o,name:I.n,sub:o?'Aksesoris':accSource(k),btn:o?(curA===k?'DIPAKAI':'PAKAI'):'DARI EVENT',cls:o?'green':'',attr:o?`data-awear="${k}"`:'data-shop="event"',dis:o&&curA===k})}
+  $('gyRib').innerHTML=`AKSESORIS ${h.name.toUpperCase()}<i>Aksesoris didapat dari tugas event dan Tiket Event</i>`;
+  $('gyNote').textContent='Aksesoris tidak dijual. Dapatkan dari tugas event dan Tiket Event.'}
  $('skList').innerHTML=html}
+$('skins').addEventListener('click',e=>{const nv=e.target.closest('[data-hnav]');if(nv){const d=+nv.dataset.hnav;if(d===0){if(G.gyPv!==undefined&&G.gyPv!==null){const k=G.gyPv;if(k===''||save.skins[k]){save.skin=save.skin||{};save.skin[save.sel]=k||null;persist();sfx('ui')}else toast('Beli skin ini dulu')}G.gyPv=null;skinScr();return}const L=gyHeroes();save.sel=L[(L.indexOf(save.sel)+d+L.length)%L.length];G.gyPv=null;persist();sfx('ui');skinScr();hubRefresh();return}
+ const by=e.target.closest('[data-buy]');if(by){buy(by.dataset.buy);return}
+ if(e.target.closest('button'))return;const pv=e.target.closest('[data-pv]');if(pv&&gyTab==='skin'){G.gyPv=pv.dataset.pv;skinScr()}});
 function eventScr(){dlg('event');const now=new Date();
- $('evList').innerHTML=EVENTS.map(e=>{const on=evActive(e),n=evNext(e),end=evEnd(e);return`<div class="erow${on?' on':''}"><b>${e.n}</b><span>${e.from[1]}/${e.from[0]} – ${e.to[1]}/${e.to[0]}</span><i>Skin ${SKINS[e.skin].n} Rp2.000 · ${WPS['ev_'+e.id].n} Rp1.500 · Tugas: ${ACCS['ev_'+e.id].n}</i><em>${on?'BERLANGSUNG · sisa '+Math.ceil((end-now)/864e5)+' hari':'mulai '+n.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})}</em></div>`}).join('')}
+ $('evList').innerHTML=EVENTS.map(e=>{const on=evActive(e),n=evNext(e),end=evEnd(e);return`<div class="erow${on?' on':''}"><b>${e.n}</b><span>${e.from[1]}/${e.from[0]} – ${e.to[1]}/${e.to[0]}</span><i>Skin ${SKINS[e.skin].n} Rp2.000 · Tugas: ${ACCS['ev_'+e.id].n}</i><em>${on?'BERLANGSUNG · sisa '+Math.ceil((end-now)/864e5)+' hari':'mulai '+n.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})}</em></div>`}).join('')}
 /* popup level */
 function stagePop(i){const k=i%10,c=Math.floor(i/10),st=save.stars[i]||0,bn=((BSET[k]&&BSET[k].n+' ('+BSET[k].tag+')')||BNAME[BOSS[k]]||'')+(i===9?' + Taishō Kuroma':'');G.popI=i;
  $('spT').textContent='LEVEL '+(i+1)+' · '+STAGES[k][0];$('spBoss').textContent='Bos: '+bn+(c?' · Bab '+(c+1):'');
