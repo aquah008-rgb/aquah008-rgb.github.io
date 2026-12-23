@@ -63,6 +63,60 @@ h1,h2{font-family:Shojumaru,serif;font-weight:400;margin:0;line-height:1.05}
 .item.sel{border-color:var(--gold)}.item img{width:100%;height:110px;object-fit:cover;object-position:70% 20%;border-radius:8px}.item b{font:700 13px Kanit;text-align:center}
 .item em{position:absolute;top:6px;right:6px;background:#e0322b;font:800 11px Kanit;font-style:normal;padding:2px 6px;border-radius:6px}.item button{width:100%;min-height:36px;padding:4px}
 .tiers{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}.tier{background:#221b2a;border-radius:8px;padding:4px 3px;font-size:10.5px;line-height:1.2;text-align:center;opacity:.55;min-height:52px}.tier b{display:block;font-size:13px;color:#ffd27a}.tier.open{opacity:1;outline:1px solid #f6c64a}.tier.got{opacity:.45;outline:0;text-decoration:line-through}.evt.pass{border-color:#f6c64a}.gem.mc{font:800 44px Kanit;color:#ffd27a;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}.gem.mc small{font-size:12px;letter-spacing:2px}#toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-80px);background:#1b1522;border:1px solid #f6c64a;color:#fff;padding:8px 14px;border-radius:12px;font:600 14px Kanit;z-index:99;transition:transform .3s}#toast.on{transform:translate(-50%,0)}.evt{grid-column:1/-1;background:#17131d;border:1px solid #e0322b;border-radius:12px;padding:8px 10px}.evh{display:flex;gap:10px;align-items:baseline;margin-bottom:4px}.evh i{font-size:12px;opacity:.7;font-style:normal}.evr{display:grid;grid-template-columns:150px 1fr 54px 150px 84px;gap:8px;align-items:center;font-size:13px;padding:3px 0}.evpb{height:8px;background:#2c2534;border-radius:4px;overflow:hidden}.evpb i{display:block;height:100%;background:linear-gradient(90deg,#f6c64a,#e0322b)}.evw{color:#ffd27a;font-size:12px}.evr button{min-height:30px;padding:2px 6px;font-size:13px}.item em.rb{background:#3a6a8a}.item em.rl{background:linear-gradient(#f6c64a,#c98a12);color:#2a1600}.item em.re{background:#e0322b}.item.pk{border-color:#e0322b}
+.sxPet,.sxBg{position:absolute;inset:0;pointer-events:none}
+#shop .in.sx{left:0;top:0;transform:none;width:100%;height:100%;max-height:none;border:0;border-radius:0;padding:0;background:#07050a;text-align:left;overflow:hidden}
+.sxBg{background:linear-gradient(90deg,rgba(6,4,10,.9),rgba(6,4,10,.5) 50%,rgba(6,4,10,.92)),linear-gradient(transparent 60%,rgba(6,4,10,.9)),url(assets/bg/b5.webp) center/cover}
+.sxPet i{position:absolute;top:-20px;width:11px;height:8px;background:#ffb6d3;border-radius:80% 0 80% 0;opacity:.7;animation:sxpet 10s linear infinite}
+@keyframes sxpet{to{transform:translate(-160px,600px) rotate(600deg)}}
+.sxTop{position:absolute;left:16px;right:120px;top:6px;height:62px;display:flex;align-items:center;gap:12px}
+.sxT b{display:block;font:400 42px Shojumaru,serif;background:linear-gradient(#fff6c8,#f6c64a 50%,#b8801e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #3a1a00) drop-shadow(0 0 12px rgba(246,198,74,.35));letter-spacing:3px;line-height:1}
+.sxT i{display:block;font:600 12px Kanit;color:#e8d8b0;letter-spacing:1.5px;font-style:normal}
+.sxCur{margin-left:auto;display:flex;gap:8px}
+.sxCur span{background:linear-gradient(#1c1420,#0e0a12);border:1px solid #c9a040;border-radius:20px;padding:5px 14px;font:800 15px Kanit;color:#ffd27a;box-shadow:inset 0 0 8px rgba(0,0,0,.6)}
+.sxCur span.kr{color:#8fe6ff;border-color:#3a8ab0}
+.sxRib{position:absolute;left:16px;right:120px;top:70px;height:38px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(90deg,transparent,#7a1014 10%,#b81e22 50%,#7a1014 90%,transparent);border-top:1px solid #e8c060;border-bottom:1px solid #e8c060;font:800 15px Kanit;color:#ffe08a;letter-spacing:1.5px;text-shadow:0 1px 0 #3a0000;text-align:center}
+.sxRib i{font:500 11.5px Kanit;color:#f6e6c8;font-style:normal;letter-spacing:.3px}
+.sxBody{position:absolute;left:16px;right:120px;top:116px;bottom:6px;overflow-y:auto;padding:4px 2px 12px}
+#shop .items{grid-template-columns:repeat(4,1fr);gap:12px}
+.sxTabs{position:absolute;right:0;top:0;bottom:0;width:110px;display:flex;flex-direction:column;gap:6px;padding:12px 0 12px 10px;background:linear-gradient(90deg,rgba(10,8,14,.3),rgba(14,10,18,.96));border-left:1px solid #5a4520;margin:0}
+.sxTabs button{flex:0 0 auto;min-height:44px;border-radius:8px 0 0 8px;background:linear-gradient(#25202e,#15111b);border:1px solid #4a3e58;border-right:0;color:#d8cce8;font:800 15px Kanit;position:relative;padding:0}
+.sxTabs button.sel{background:linear-gradient(#c4282a,#7a1014);border-color:#f0c860;color:#fff3c8;margin-left:-10px;box-shadow:0 0 14px rgba(255,80,60,.45)}
+.sxTabs button.sel::before{content:'◆';position:absolute;left:7px;color:#ffd27a;font-size:10px;top:50%;transform:translateY(-50%)}
+.sxTabs .sxX{margin:auto auto 6px;width:46px;height:46px;min-height:0;transform:rotate(45deg);background:linear-gradient(#a8242a,#5a0c10);border:2px solid #e8c060;border-radius:6px;color:#ffe9b0;font-size:20px}
+.sxX span{display:inline-block;transform:rotate(-45deg)}
+.sc{position:relative;height:272px;border-radius:10px;overflow:hidden;background:radial-gradient(110% 75% at 50% 32%,var(--c),#0c080e 78%);border:2px solid #c9a040;box-shadow:inset 0 0 0 2px #1a0e08,0 4px 14px rgba(0,0,0,.55)}
+.sc::before{content:'';position:absolute;inset:5px;border:1px solid rgba(232,192,96,.4);border-radius:6px;pointer-events:none;z-index:3}
+.sc::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 9px);pointer-events:none}
+.sc.wide{grid-column:span 2}
+.scA{position:absolute;left:50%;bottom:84px;height:182px;width:auto;max-width:none;transform:translateX(-50%);object-fit:contain;z-index:1}
+.scI{position:absolute;left:0;right:0;bottom:0;padding:30px 10px 10px;background:linear-gradient(transparent,rgba(8,5,10,.93) 34%);z-index:2;display:flex;flex-direction:column;gap:2px;text-align:center}
+.scI b{font:800 15px Kanit;color:#fff;text-shadow:0 1px 2px #000;line-height:1.15}
+.scI i{font:500 11px Kanit;color:#e6d8c0;font-style:normal;line-height:1.25}
+.scP{display:flex;align-items:baseline;justify-content:center;gap:6px;min-height:22px}
+.scP s{color:#ff6a6a;font:600 12px Kanit}.scP strong{font:800 19px Kanit;color:#ffd24a;text-shadow:0 1px 0 #3a1a00}
+.gbtn{margin-top:3px;min-height:34px;width:100%;border-radius:8px;background:linear-gradient(#fff0b0,#f0c050 45%,#b8801e);border:1px solid #fff3c0;color:#3a2000;font:800 14px Kanit;letter-spacing:1px;box-shadow:0 2px 0 #6a4408,inset 0 1px 0 #fff;padding:0 6px}
+.gbtn.green{background:linear-gradient(#8af09a,#2ea44a 50%,#1a6a2a);color:#04200a;border-color:#c8ffd0;box-shadow:0 2px 0 #0a3a14}
+.gbtn.dim,.gbtn:disabled{background:linear-gradient(#3a3444,#221e2a);color:#a89cb8;border-color:#4a4258;box-shadow:none}
+.scR{position:absolute;left:10px;top:0;z-index:4;background:linear-gradient(#e0322b,#8a1014);color:#fff;font:800 14px Kanit;padding:5px 9px 10px;font-style:normal;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);text-shadow:0 1px 0 #400}
+.scR.gold{background:linear-gradient(#ffe08a,#c98a12);color:#3a2000;text-shadow:none}
+.scT{position:absolute;right:9px;top:10px;z-index:4;background:linear-gradient(#0e4a6a,#082a40);border:1px solid #6ac8f0;color:#cfeeff;font:800 10.5px Kanit;padding:2px 7px;border-radius:4px;font-style:normal;letter-spacing:.4px}
+.scT.own{background:linear-gradient(#1f7a34,#0e3a18);border-color:#8af09a;color:#dfffe4}
+.sxH{grid-column:1/-1;display:flex;align-items:center;gap:10px;font:800 14px Kanit;color:#ffd27a;letter-spacing:1.5px;margin:4px 0 -2px}
+.sxH::before,.sxH::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,#c9a040,transparent)}
+.mcMed{position:absolute;left:26px;top:52px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c0,#f0c050 40%,#9a6a10 75%,#5a3a06);border:3px solid #ffe9a0;box-shadow:0 0 34px rgba(246,198,74,.6),inset 0 0 20px rgba(90,50,0,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#3a2000;z-index:1;animation:sxglow 2.4s ease-in-out infinite}
+@keyframes sxglow{50%{box-shadow:0 0 50px rgba(246,198,74,.85),inset 0 0 20px rgba(90,50,0,.6)}}
+.mcMed b{font:400 38px Shojumaru,serif;line-height:1}.mcMed span{font:800 34px Kanit;line-height:1}.mcMed i{font:800 12px Kanit;letter-spacing:3px;font-style:normal}
+.hl{color:#ffd27a;font-weight:800}
+.sc.wide .scI{left:196px;top:0;text-align:left;padding:40px 18px 14px;background:none;justify-content:center;gap:4px}
+.sc.wide .scI b{font-size:24px;color:#ffe9a0}.sc.wide .scI i{font-size:13px;line-height:1.45}.sc.wide .scP{justify-content:flex-start}.sc.wide .scP strong{font-size:26px}
+.sc.wide .gbtn{width:auto;min-width:180px;align-self:flex-start}
+.gemA{position:absolute;left:50%;top:34px;transform:translateX(-50%);font-size:116px;line-height:1;color:#8fe6ff;text-shadow:0 0 30px #3ab8ff,0 0 60px #1a6aa0;z-index:1}
+#shop .evt{background:linear-gradient(#1c1322,#0e0a12);border:1px solid #c9a040;box-shadow:inset 0 0 0 2px #1a0e08;border-radius:10px;padding:10px 12px}
+#shop .evh b{color:#ffd27a;font:800 16px Kanit;letter-spacing:.5px}#shop .evh i{color:#d8c8b0}
+#shop .evr{grid-template-columns:190px 1fr 56px 110px 92px;font-size:13.5px;padding:5px 0;border-bottom:1px solid rgba(201,160,64,.15)}
+#shop .evpb{height:11px;border:1px solid #4a3e58;border-radius:6px;background:#1a1420}#shop .evpb i{background:linear-gradient(90deg,#b8801e,#ffd24a)}
+#shop .evr button.gold{background:linear-gradient(#fff0b0,#f0c050 45%,#b8801e);color:#3a2000;border:1px solid #fff3c0}
+#shop .note{grid-column:1/-1;color:#d8c8b0;font-size:12px;text-align:center}
 .lim{grid-column:1/-1;display:flex;align-items:stretch;gap:10px;background:linear-gradient(100deg,#2a0d10,#3a1216 55%,#1a0a0c);border:2px solid #8a5a1a;border-radius:12px;padding:10px 12px;position:relative;overflow:hidden;min-height:150px}
 .lim.mc{background:linear-gradient(100deg,#111a2a,#1a2538 60%,#0e1420)}
 .lim .lt{flex:1;display:flex;flex-direction:column;gap:3px;z-index:1}
@@ -99,11 +153,14 @@ h1,h2{font-family:Shojumaru,serif;font-weight:400;margin:0;line-height:1.05}
  <small>v0.54 · Poster & potret karakter buatan pengguna · Latar dari Kage Run</small>
  <div id="ryoTop" style="display:none"></div>
 </div>
-<div id="settings" class="scr dlg"><div class="in"><h2>Pengaturan</h2><div class="row"><button class="ghost" id="bSnd">Suara: nyala</button><button class="ghost" id="bFull">Layar penuh</button><button class="ghost" id="bGfx">Grafis: Anime</button><button class="ghost" id="bGore">Darah: Nyala</button></div><p class="note">Kage Blade <b>gratis</b> di Google Play · tanpa iklan. Hidup lagi Rp1.000 · senjata Rp1.500 · skin biasa 5.000 Ryo · skin event Rp2.000 · skin limited Hayate, Kohaku, Kuroma Rp10.000 (diskon 50% jadi Rp5.000 selama event 60 hari, skin langsung membuka hero) · Kartu Bulanan Rp5.000 · Tiket Event Rp25.000 · Paket Legenda Rp49.000.</p><div class="row"><button class="main" data-close="settings">Tutup</button></div></div></div>
-<div id="shop" class="scr dlg"><div class="in wide"><div class="dh"><h2>Toko</h2><span class="kr" id="shopKris"></span><button class="ghost x" data-close="shop">✕</button></div>
- <div class="tabs"><button data-t="paket">Paket</button><button data-t="misi">Misi</button><button data-t="kris">Kristal</button><button data-t="ninja">Ninja</button><button data-t="skin">Skin</button><button data-t="senjata">Senjata</button><button data-t="event">Event</button></div><div id="shopList" class="items"></div></div></div>
+<div id="settings" class="scr dlg"><div class="in"><h2>Pengaturan</h2><div class="row"><button class="ghost" id="bSnd">Suara: nyala</button><button class="ghost" id="bFull">Layar penuh</button><button class="ghost" id="bGfx">Grafis: Anime</button><button class="ghost" id="bGore">Darah: Nyala</button></div><p class="note">Kage Blade <b>gratis</b> di Google Play · tanpa iklan. Hidup lagi Rp1.000 · skin biasa 5.000 Ryo · skin event Rp2.000 · skin limited Hayate, Kohaku, Kuroma Rp10.000 (diskon 50% jadi Rp5.000 selama event 60 hari, skin langsung membuka hero) · Kartu Bulanan Rp5.000 · Tiket Event Rp25.000 · Paket Legenda Rp49.000.</p><div class="row"><button class="main" data-close="settings">Tutup</button></div></div></div>
+<div id="shop" class="scr dlg"><div class="in sx"><div class="sxBg"></div><div class="sxPet"><i style="left:12%;animation-delay:-1s"></i><i style="left:34%;animation-delay:-5s"></i><i style="left:58%;animation-delay:-3s"></i><i style="left:76%;animation-delay:-7s"></i><i style="left:90%;animation-delay:-2s"></i></div>
+ <div class="sxTop"><div class="sxT"><b>TOKO</b><i id="shopSub">KAGE BLADE · TOKO NINJA</i></div><div class="sxCur"><span id="shopRyo"></span><span class="kr" id="shopKris"></span></div></div>
+ <div class="sxRib" id="shopRib"></div>
+ <div class="sxBody" id="shopBody"><div id="shopList" class="items"></div></div>
+ <div class="tabs sxTabs"><button data-t="paket">Paket</button><button data-t="misi">Misi</button><button data-t="ninja">Ninja</button><button data-t="skin">Skin</button><button data-t="kris">Kristal</button><button data-t="event">Event</button><button class="sxX" data-close="shop" aria-label="Tutup"><span>✕</span></button></div></div></div>
 <div id="pay" class="scr dlg"><div class="in"><h2>Beli</h2><p id="payT"></p><p class="note">Pembayaran lewat Google Play aktif setelah game dirilis sebagai aplikasi Android. Sekarang masih <b>mode uji</b>: barang ditambahkan tanpa bayar.</p><div class="row"><button class="gold" id="payOk">Tambahkan (mode uji)</button><button class="ghost" data-close="pay">Batal</button></div></div></div>
-<div id="skins" class="scr dlg"><div class="in wide"><div class="dh"><h2>Gaya · <span id="skHero"></span></h2><span class="kr" id="skKris"></span><button class="ghost x" data-close="skins">✕</button></div><div class="tabs" id="gyTabs"><button data-g="skin">Skin</button><button data-g="wpn">Senjata</button><button data-g="acc">Aksesoris</button></div><div id="skList" class="items"></div><p class="note" id="gyNote"></p></div></div>
+<div id="skins" class="scr dlg"><div class="in wide"><div class="dh"><h2>Gaya · <span id="skHero"></span></h2><span class="kr" id="skKris"></span><button class="ghost x" data-close="skins">✕</button></div><div class="tabs" id="gyTabs"><button data-g="skin">Skin</button><button data-g="acc">Aksesoris</button></div><div id="skList" class="items"></div><p class="note" id="gyNote"></p></div></div>
 <div id="event" class="scr dlg"><div class="in wide"><div class="dh"><h2>Kalender Event</h2><button class="ghost x" data-close="event">✕</button></div><div id="evList"></div></div></div>
 <div id="spop" class="scr dlg"><div class="in wide"><div class="dh"><h2 id="spT" style="font-size:28px"></h2><button class="ghost x" data-close="spop">✕</button></div>
  <div class="sp2"><div><p id="spBoss" style="opacity:.8"></p><div class="hero"><img id="spHero" alt=""><b id="spHn"></b><button class="ghost" id="spChg">Ganti Ninja</button></div><p id="spStory" class="note"></p></div>
@@ -2941,7 +2998,7 @@ Object.assign(SKINS,{
  darahoni:{n:'Darah Oni',f:'sepia(.8) saturate(3) hue-rotate(-50deg) brightness(.8) contrast(1.15)',aura:'lantern',c:'#ff2a2a',prem:1,r:'l'}});
 for(const k in SKINS){const S=SKINS[k];if(!S.r)S.r=S.prem?'l':'e'}
 const ownW=k=>!!(save.wown||{})[k],ownA=k=>!!(save.aown||{})[k],ownS=k=>!!(save.skins||{})[k];
-function wpnOf(id){const k=(save.wpn||{})[id];return k&&WPS[k]&&ownW(k)?WPS[k]:null}
+function wpnOf(id){return null}
 function accOf(id){const k=(save.acc||{})[id];return k&&ACCS[k]&&ownA(k)?ACCS[k]:null}
 const giveW=k=>{(save.wown=save.wown||{})[k]=1;(save.wpn=save.wpn||{})[save.sel]=k};
 const giveA=k=>{(save.aown=save.aown||{})[k]=1;(save.acc=save.acc||{})[save.sel]=k};
@@ -3003,11 +3060,11 @@ function evItems(e){return{w:'ev_'+e.id,a:'ev_'+e.id,s:e.skin}}
 function buildShop(){
  SHOP.passes=activeEvents().map(e=>({id:'pass_'+e.id,n:'Tiket Event '+e.n,p:'Rp25.000',give:()=>{evProg(e).pass=1}}));
  SHOP.skin=Object.keys(SKINS).filter(k=>SKINS[k].r!=='e'&&SKINS[k].r!=='x'&&!SKINS[k].lim).map(k=>({id:'s_'+k,n:SKINS[k].n,p:PRICE.skin,ryo:PRICE.skinRyo,img:()=>prvS(k),own:()=>ownS(k),give:()=>giveS(k)}));
- SHOP.senjata=Object.keys(WPS).filter(k=>WPS[k].r!=='e'&&WPS[k].r!=='x').map(k=>({id:'w_'+k,n:WPS[k].n,p:PRICE.wpn,img:()=>`<img src="${prvW(k)}">`,own:()=>ownW(k),give:()=>giveW(k)}));
+ SHOP.senjata=[];void Object.keys(WPS).filter(k=>WPS[k].r!=='e'&&WPS[k].r!=='x').map(k=>({id:'w_'+k,n:WPS[k].n,p:PRICE.wpn,img:()=>`<img src="${prvW(k)}">`,own:()=>ownW(k),give:()=>giveW(k)}));
  const ev=activeEvents();SHOP.event=[];
  for(const e of ev){const I=evItems(e);
   SHOP.event.push({id:'s_'+I.s,n:'Skin '+SKINS[I.s].n,p:PRICE.skinEv,r:'e',img:()=>prvS(I.s),own:()=>ownS(I.s),give:()=>giveS(I.s)});
-  SHOP.event.push({id:'w_'+I.w,n:WPS[I.w].n,p:PRICE.wpn,r:'e',img:()=>`<img src="${prvW(I.w)}">`,own:()=>ownW(I.w),give:()=>giveW(I.w)})}}
+  }}
 function evTaskHTML(){return activeEvents().map(e=>{const P=evProg(e),end=evEnd(e),dd=Math.max(0,Math.ceil((end-new Date())/864e5));
   return`<div class="evt"><div class="evh"><b>Tugas ${e.n}</b><i>sisa ${dd} hari · hadiah aksesoris hanya dari tugas</i></div>${EVT.map((t,i)=>{const v=Math.min(t.goal,P[t.k]||0),done=v>=t.goal,cl=P.cl.includes(i),R=evRw(e,i);
    return`<div class="evr"><span class="evn">${t.n}</span><span class="evpb"><i style="width:${v/t.goal*100}%"></i></span><span class="evc">${v}/${t.goal}</span><span class="evw">${R.n}</span><button class="${cl?'ghost':'gold'}" data-claim="${e.id}:${i}" ${!done||cl?'disabled':''}>${cl?'Diambil':'Ambil'}</button></div>`}).join('')}</div>`}).join('')}
@@ -3025,7 +3082,7 @@ function mcardClaim(){if(!mcardReady())return;save.mcard.last=DAY();save.ryo+=MC
 function toast(t){let d=$('toast');if(!d){d=document.createElement('div');d.id='toast';document.body.appendChild(d)}d.textContent=t;d.classList.add('on');clearTimeout(d._t);d._t=setTimeout(()=>d.classList.remove('on'),3200)}
 /* tiket event: 10 tingkat dari poin event (EP) */
 const EPT=50;
-function passRw(e,i){const I=evItems(e);return[{kris:200,n:'200 Kristal'},{ryo:1000,n:'1.000 Ryo'},{w:I.w,n:WPS[I.w].n},{kris:300,n:'300 Kristal'},{s:I.s,n:'Skin '+SKINS[I.s].n},{ryo:2000,n:'2.000 Ryo'},{kris:500,n:'500 Kristal'},{a:'halo',n:'Lingkar Cahaya'},{ryo:3000,n:'3.000 Ryo'},{a:'sayap',n:'Sayap Bayangan'}][i]}
+function passRw(e,i){const I=evItems(e);return[{kris:200,n:'200 Kristal'},{ryo:1000,n:'1.000 Ryo'},{kris:400,n:'400 Kristal'},{kris:300,n:'300 Kristal'},{s:I.s,n:'Skin '+SKINS[I.s].n},{ryo:2000,n:'2.000 Ryo'},{kris:500,n:'500 Kristal'},{a:'halo',n:'Lingkar Cahaya'},{ryo:3000,n:'3.000 Ryo'},{a:'sayap',n:'Sayap Bayangan'}][i]}
 function passGive(R){if(R.kris)save.kris=KRIS()+R.kris;if(R.ryo)save.ryo+=R.ryo;if(R.w){if(ownW(R.w))save.kris=KRIS()+150;else(save.wown=save.wown||{})[R.w]=1}
  if(R.s){if(ownS(R.s))save.kris=KRIS()+200;else(save.skins=save.skins||{})[R.s]=1}if(R.a){if(ownA(R.a))save.kris=KRIS()+300;else(save.aown=save.aown||{})[R.a]=1}}
 function passClaim(id){const e=EVENTS.find(x=>x.id===id);if(!e)return;const P=evProg(e);if(!P.pass)return;P.pc=P.pc||[];const tiers=Math.min(10,Math.floor((P.ep||0)/EPT));let n=0;
@@ -3037,7 +3094,7 @@ function passHTML(){return activeEvents().map(e=>{const P=evProg(e),ep=P.ep||0,t
 function buildPaket(){SHOP.paket=[
  {id:'mcard',n:'Kartu Bulanan (30 Hari)',p:'Rp5.000',own:()=>mcardLeft()>3,give:()=>{const M=save.mcard=save.mcard||{};M.until=Math.max(Date.now(),M.until||0)+30*864e5;M.last=null;save.ryo+=MC.now[0];save.kris=KRIS()+MC.now[1]}},
  ...LIM.list.map(L=>({id:'lim_'+L.h,n:'Skin '+SKINS[L.s].n,p:limPrice(),lim:L,img:()=>`<img src="assets/card/${SKINS[L.s].card}.webp">`,own:()=>ownS(L.s),give:()=>{giveS(L.s);save.own[L.h]=1;(save.skin=save.skin||{})[L.h]=L.s}})),
- {id:'legenda',n:'Paket Legenda: skin Kaisar Naga + Pedang Kaisar Naga + Sayap Naga Emas',p:'Rp49.000',pk:1,img:()=>prvS('kaisarnaga'),own:()=>ownS('kaisarnaga')&&ownW('kaisar')&&ownA('sayapnaga'),give:()=>{giveS('kaisarnaga');giveW('kaisar');giveA('sayapnaga')}}];
+ {id:'legenda',n:'Paket Legenda: skin Kaisar Naga + Sayap Naga Emas',p:'Rp49.000',pk:1,img:()=>prvS('kaisarnaga'),own:()=>ownS('kaisarnaga')&&ownA('sayapnaga'),give:()=>{giveS('kaisarnaga');giveA('sayapnaga')}}];
  SHOP.ninja=HEROES.filter(h=>h.id!=='ren').map(h=>{const L=LIM.list.find(x=>x.h===h.id),own=()=>!!save.own[h.id];
   if(L)return{id:'lim_'+h.id,n:h.name+' · lewat skin limited',p:'Skin '+limPrice(),own,img:()=>`<img src="assets/card/${h.id}.webp">`,give:()=>{}};
   if(HMIS[h.id])return{id:'m_'+h.id,n:h.name+' · '+HMIS[h.id].n,p:HMIS[h.id].ok()?'Ambil (misi selesai)':'Misi',mis:h.id,own,img:()=>`<img src="assets/card/${h.id}.webp">`};
@@ -3083,21 +3140,42 @@ function hubRefresh(){const h=HB[save.sel];$('hubAv').src='assets/card/'+save.se
  const sv=$('hubSurv');sv.disabled=save.stars.length<1}
 function menuScr(){G.mode='menu';showScr('menu');mcardTick();refreshMenu();hubRefresh()}
 function dlg(id,on){$(id).classList.toggle('on',on!==false)}
-function shopScr(tab){if(tab)shopTab=tab;buildShop();buildPaket();dlg('shop');[...document.querySelectorAll('#shop .tabs button')].forEach(b=>b.classList.toggle('sel',b.dataset.t===shopTab));
- $('shopKris').textContent=fmtKris();
- const L=SHOP[shopTab]||[];let list=L.map(it=>{const owned=it.own?it.own():shopTab==='ninja'?save.own[it.id]:false;
-  const img=it.img?it.img():shopTab==='ninja'?`<img src="assets/card/${it.id}.webp">`:`<div class="gem">◆</div>`;
-  const tag=it.limit?'<em>SEKALI BELI</em>':it.pk?'<em class="rl">LEGENDA</em>':it.r?`<em class="r${it.r}">EVENT</em>`:'';
-  return`<div class="item${it.pk?' pk':''}">${img}<b>${it.n}</b>${tag}<button class="${owned?'ghost':'gold'}" data-buy="${it.id}" ${owned?'disabled':''}>${owned?'Dimiliki':it.p}</button></div>`}).join('');
- if(shopTab==='paket')list=paketHTML();if(shopTab==='misi')list=misHTML();if(shopTab==='event')list=passHTML()+evTaskHTML()+list;if(shopTab==='event'&&!L.length){const nx=EVENTS.map(e=>({e,n:evNext(e)})).sort((a,b)=>a.n-b.n)[0];list=`<p class="note" style="grid-column:1/-1">Belum ada event yang berlangsung. Event berikutnya: <b>${nx.e.n}</b> mulai ${nx.n.toLocaleDateString('id-ID',{day:'numeric',month:'long'})}.</p>`}
- const notes={paket:'Kartu Bulanan bisa diperpanjang saat sisa 3 hari atau kurang. Klaim hadiahnya setiap hari di sini. Tiket Event ada di tab Event.',misi:'Misi harian berganti tiap hari, misi mingguan tiap Senin. Ryo dipakai untuk membeli hero dan skin.',kris:'Rp1.000 = 1.000 Kristal = 100 kali hidup lagi (10 Kristal sekali). Tanpa iklan.',skin:'Skin biasa 5.000 Ryo. Skin limited Hayate, Kohaku, Kuroma ada di tab Paket. Skin event dijual di tab Event selama event berlangsung.',senjata:'Semua senjata Rp1.500. Mengubah warna tebasan, aura di tangan, dan efek saat kena musuh. Kosmetik.',event:'Skin event Rp2.000 · senjata event Rp1.500 · aksesoris event hanya dari tugas event (tidak dijual).',ninja:'Ren gratis. Aria dan Taro terbuka lewat misi. Hayate, Kohaku, Kuroma didapat dengan membeli skin limited mereka. Ninja lain dibeli dengan Ryo.'};
- $('shopList').innerHTML=list+(notes[shopTab]?`<p class="note" style="grid-column:1/-1">${notes[shopTab]} Barang yang dibeli bisa dipakai semua ninja lewat menu Gaya.</p>`:'')}
+const SXC={ren:'#b8241a',aria:'#1f8a5a',hana:'#d0508a',taro:'#6a6a2a',yuki:'#3a8ad0',daiki:'#8a5a2a',kasumi:'#6a2a9a',rai:'#c8a020',kohaku:'#e0701a',kage:'#4a3a8a',hayate:'#2a5ad0',gin:'#a0101e'};
+const rp=n=>n.toLocaleString('id-ID');
+function sxCard(o){return`<div class="sc${o.wide?' wide':''}" style="--c:${o.c||'#5a1418'}">${o.artH||''}${o.art?`<img class="scA" src="${o.art}" style="filter:${o.artF?o.artF+' ':''}drop-shadow(0 0 16px ${o.c||'#f00'}) drop-shadow(0 6px 6px rgba(0,0,0,.6))" alt="">`:''}${o.rib?`<em class="scR${o.ribG?' gold':''}">${o.rib}</em>`:''}${o.tag?`<em class="scT${o.tagOwn?' own':''}">${o.tag}</em>`:''}<div class="scI"><b>${o.name}</b>${o.sub?`<i>${o.sub}</i>`:''}<div class="scP">${o.strike?`<s>${o.strike}</s>`:''}<strong>${o.price||''}</strong></div>${o.btns||`<button class="gbtn${o.cls?' '+o.cls:''}" ${o.attr||''} ${o.dis?'disabled':''}>${o.btn}</button>`}</div></div>`}
+const heroArt=id=>`assets/shop/${id}.webp`;
+function skinArt(k){const S=SKINS[k];if(S.spr)return{art:heroArt(S.spr)};if(S.hero)return{art:heroArt(S.hero)};return{art:heroArt(save.sel),artF:S.f}}
+function sxPaket(){const on=limOn(),act=mcardLeft()>0,rd=mcardReady();
+ let h=sxCard({wide:1,c:'#2a4a7a',artH:`<div class="mcMed"><b>月</b><span>30</span><i>HARI</i></div>`,rib:'BEST VALUE',ribG:1,tag:act?'AKTIF · SISA '+mcardLeft()+' HARI':'DURASI 30 HARI',tagOwn:act,name:'Kartu Bulanan',
+  sub:`Langsung <span class="hl">${rp(MC.now[0])} Ryo + ${MC.now[1]} Kristal</span><br>Klaim harian <span class="hl">${rp(MC.day[0])} Ryo + ${MC.day[1]} Kristal</span> selama 30 hari<br>Rajin klaim + misi = cukup untuk <span class="hl">2 hero + 1 skin pilihan</span>`,price:'Rp5.000',
+  btns:`${act?`<button class="gbtn${rd?' green':''}" data-mclaim="1" ${rd?'':'disabled'}>${rd?'KLAIM HARI INI':'SUDAH DIKLAIM HARI INI'}</button>`:''}${mcardLeft()>3?'':`<button class="gbtn" data-buy="mcard">${act?'PERPANJANG':'BELI SEKARANG'}</button>`}`});
+ for(const L of LIM.list){const S=SKINS[L.s],own=ownS(L.s);h+=sxCard({c:SXC[L.h],...skinArt(L.s),rib:on?'-50%':'',tag:own?'MILIKMU':on?'SISA '+limLeft()+' HARI':'LIMITED',tagOwn:own,name:'Skin '+S.n.split(' · ')[0],sub:`Langsung membuka hero <span class="hl">${HB[L.h].name}</span><br>${L.fx}`,strike:on?LIM.base:'',price:limPrice(),btn:own?'DIMILIKI':'BELI SEKARANG',attr:`data-buy="lim_${L.h}"`,dis:own})}
+ const lg=SHOP.paket.find(x=>x.id==='legenda'),lo=lg.own();
+ h+=sxCard({c:'#9a7a10',art:heroArt(save.sel),artF:SKINS.kaisarnaga.f,rib:'LEGENDA',ribG:1,tag:lo?'MILIKMU':'',tagOwn:lo,name:'Paket Legenda',sub:'Skin Kaisar Naga + Sayap Naga Emas',price:'Rp49.000',btn:lo?'DIMILIKI':'BELI',attr:'data-buy="legenda"',dis:lo});
+ return h}
+function sxNinja(){const card=(h,o)=>sxCard(Object.assign({c:SXC[h.id],art:heroArt(h.id),name:h.name,sub:h.title+' · '+h.el},o));const own=id=>!!save.own[id];
+ const pick=h=>({tag:'MILIKMU',tagOwn:1,btn:save.sel===h.id?'DIPAKAI':'PAKAI',cls:'green',attr:`data-pick="${h.id}"`,dis:save.sel===h.id});
+ let o=`<div class="sxH">HERO GRATIS · REN LANGSUNG MAIN · ARIA & TARO DARI MISI</div>`+card(HB.ren,pick(HB.ren));
+ o+=Object.keys(HMIS).map(id=>{const h=HB[id],H=HMIS[id];return own(id)?card(h,pick(h)):card(h,{tag:'MISI',sub:H.n,price:H.ok()?'Misi selesai!':'',btn:H.ok()?'AMBIL HERO':'LIHAT MISI',cls:H.ok()?'green':'',attr:H.ok()?`data-buy="m_${id}"`:'data-t="misi"'})}).join('');
+ o+=`<div class="sxH">HERO SKIN LIMITED${limOn()?' · DISKON 50%':''}</div>`+LIM.list.map(L=>{const h=HB[L.h];return own(L.h)?card(h,pick(h)):card(h,{rib:limOn()?'-50%':'',tag:limOn()?'SISA '+limLeft()+' HARI':'LIMITED',sub:'Didapat dari skin '+SKINS[L.s].n.split(' · ')[0],strike:limOn()?LIM.base:'',price:limPrice(),btn:'BELI SKIN',attr:`data-buy="lim_${L.h}"`})}).join('');
+ o+=`<div class="sxH">BELI DENGAN RYO</div>`+HEROES.filter(h=>h.id!=='ren'&&!HMIS[h.id]&&!LIM.list.some(L=>L.h===h.id)).map(h=>own(h.id)?card(h,pick(h)):card(h,{price:'Ryo '+rp(h.price),btn:'BELI',attr:`data-buy="h_${h.id}"`,dis:save.ryo<h.price})).join('');
+ return o}
+function sxSkin(){return SHOP.skin.map(it=>{const k=it.id.slice(2),S=SKINS[k],o=it.own();return sxCard({c:S.c||'#5a1418',...skinArt(k),tag:o?'MILIKMU':S.hero?'KHUSUS '+HB[S.hero].name.toUpperCase():'SEMUA NINJA',tagOwn:o,name:S.n.split(' · ')[0],sub:S.hero?'Skin '+HB[S.hero].name:'Bisa dipakai semua ninja',price:o?'':'Ryo '+rp(it.ryo),btn:o?'DIMILIKI':'BELI',attr:`data-buy="${it.id}"`,dis:o||save.ryo<it.ryo})}).join('')}
+function sxKris(){return SHOP.kris.map(it=>sxCard({c:'#1a5a8a',artH:'<div class="gemA">◆</div>',tag:'TANPA IKLAN',name:'1.000 Kristal',sub:'= 100 kali hidup lagi (10 Kristal sekali)',price:it.p,btn:'BELI',attr:`data-buy="${it.id}"`})).join('')}
+function sxEvent(){let h=passHTML()+evTaskHTML();h+=SHOP.event.map(it=>{const k=it.id.slice(2),S=SKINS[k],o=it.own();return sxCard({c:S.c||'#8a1418',...skinArt(k),rib:'EVENT',tag:o?'MILIKMU':'',tagOwn:o,name:S.n,sub:'Skin event · semua ninja',price:it.p,btn:o?'DIMILIKI':'BELI',attr:`data-buy="${it.id}"`,dis:o})}).join('');
+ if(!activeEvents().length){const nx=EVENTS.map(e=>({e,n:evNext(e)})).sort((a,b)=>a.n-b.n)[0];h=`<p class="note">Belum ada event yang berlangsung. Event berikutnya: <b>${nx.e.n}</b> mulai ${nx.n.toLocaleDateString('id-ID',{day:'numeric',month:'long'})}.</p>`}return h}
+const SXRIB={paket:()=>[limOn()?`EVENT SKIN LIMITED · DISKON 50% · SISA ${limLeft()} HARI`:'SKIN LIMITED · HAYATE · KOHAKU · KUROMA','Beli skin limited langsung membuka hero-nya · Kartu Bulanan untuk Ryo harian'],
+ misi:()=>['MISI HARIAN & MINGGUAN','Kumpulkan Ryo untuk beli hero dan skin · buka Aria dan Taro gratis'],ninja:()=>['PILIH NINJA','Ren gratis · Aria & Taro dari misi · Hayate, Kohaku, Kuroma dari skin limited · lainnya pakai Ryo'],
+ skin:()=>['TOKO SKIN NINJA','Semua skin dibeli dengan Ryo · 5.000 Ryo per skin'],kris:()=>['KRISTAL','Untuk hidup lagi saat kalah · tanpa iklan'],event:()=>['EVENT MUSIMAN','Tugas event, Tiket Event, dan skin event']};
+function shopScr(tab){if(tab)shopTab=tab;if(shopTab==='senjata')shopTab='paket';buildShop();buildPaket();dlg('shop');[...document.querySelectorAll('#shop .tabs button')].forEach(b=>b.classList.toggle('sel',b.dataset.t===shopTab));
+ $('shopKris').textContent=fmtKris();$('shopRyo').textContent='Ryo '+rp(save.ryo);const R=SXRIB[shopTab]();$('shopRib').innerHTML=R[0]+`<i>${R[1]}</i>`;
+ $('shopList').innerHTML=({paket:sxPaket,misi:misHTML,ninja:sxNinja,skin:sxSkin,kris:sxKris,event:sxEvent}[shopTab]||sxPaket)()}
 function buy(id){const it=shopItems().find(x=>x.id===id);if(!it)return;
  if(it.mis){if(HMIS[it.mis].ok()){save.own[it.mis]=1;persist();sfx('win');toast(HB[it.mis].name+' bergabung!');shopScr();hubRefresh()}else toast('Selesaikan misi dulu: '+HMIS[it.mis].n);return}
  if(it.ryo){if(save.ryo<it.ryo){toast('Ryo kurang: perlu '+it.ryo.toLocaleString('id-ID')+' Ryo');return}save.ryo-=it.ryo;it.give();persist();sfx('coin');toast(it.n+' dibeli');shopScr();hubRefresh();if(G.mode==='heroes')heroesScr();return}
  $('payT').textContent=it.n+' · '+it.p;$('payOk').onclick=()=>{it.give();persist();dlg('pay',false);sfx('coin');shopScr();hubRefresh();if(G.mode==='heroes')heroesScr()};dlg('pay')}
 let gyTab='skin';
-function skinScr(tab){if(tab)gyTab=tab;dlg('skins');const h=HB[save.sel],ev=activeEvents();save.skins=save.skins||{};
+function skinScr(tab){if(tab)gyTab=tab;if(gyTab==='wpn')gyTab='skin';dlg('skins');const h=HB[save.sel],ev=activeEvents();save.skins=save.skins||{};
  [...document.querySelectorAll('#gyTabs button')].forEach(b=>b.classList.toggle('sel',b.dataset.g===gyTab));
  $('skHero').textContent=h.name;$('skKris').textContent=fmtKris();
  const card=(img,lbl,btn,sel,r)=>`<div class="item${sel?' sel':''}">${img}<b>${lbl}</b>${r==='e'?`<em class="re">EVENT</em>`:''}${btn}</div>`;
@@ -3165,7 +3243,7 @@ function stagesScr(){if(!save.own[save.sel])return;G.mode='stages';showScr('stag
 $('sPrev').onclick=()=>{G.chap=Math.max(0,G.chap-1);stagesScr()};$('sNext').onclick=()=>{G.chap++;stagesScr()};
 $('sSurv').onclick=()=>{if(save.stars.length>=1)startStage(0,true)};
 $('sgrid').addEventListener('click',e=>{const c=e.target.closest('.st');if(!c||c.disabled)return;au();stagePop(+c.dataset.i)});
-$('bPlay').onclick=()=>{au();stagesScr()};$('hBack').onclick=menuScr;$('sBack').onclick=menuScr;$('bNinja').onclick=()=>{au();heroesScr()};$('bShop').onclick=()=>{au();shopScr('kris')};$('hubKris').onclick=()=>{au();shopScr('kris')};$('bSkin').onclick=()=>{au();skinScr()};$('bEvent').onclick=$('hubEv').onclick=()=>{au();eventScr()};$('bSet').onclick=()=>{au();dlg('settings')};$('hubSurv').onclick=()=>{au();if(save.stars.length)startStage(0,true)};document.addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c){dlg(c.dataset.close,false);if(G.mode==='menu')hubRefresh()}});$('shop').addEventListener('click',e=>{const pcl=e.target.closest('[data-pclaim]');if(pcl){passClaim(pcl.dataset.pclaim);shopScr();hubRefresh();return}const cm=e.target.closest('[data-claim]');if(cm){const[a,b]=cm.dataset.claim.split(':');evClaim(a,+b);shopScr();hubRefresh();return}const t=e.target.closest('[data-t]');if(t){shopScr(t.dataset.t);return}const b=e.target.closest('[data-buy]');if(b)buy(b.dataset.buy)});$('shopList').addEventListener('click',e=>{const mc=e.target.closest('[data-mclaim]');if(mc){mcardClaim();shopScr();hubRefresh();return}const mi=e.target.closest('[data-mis]');if(mi){const[t,i]=mi.dataset.mis.split(':');misClaim(t,+i);shopScr();hubRefresh()}});
+$('bPlay').onclick=()=>{au();stagesScr()};$('hBack').onclick=menuScr;$('sBack').onclick=menuScr;$('bNinja').onclick=()=>{au();heroesScr()};$('bShop').onclick=()=>{au();shopScr('kris')};$('hubKris').onclick=()=>{au();shopScr('kris')};$('bSkin').onclick=()=>{au();skinScr()};$('bEvent').onclick=$('hubEv').onclick=()=>{au();eventScr()};$('bSet').onclick=()=>{au();dlg('settings')};$('hubSurv').onclick=()=>{au();if(save.stars.length)startStage(0,true)};document.addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c){dlg(c.dataset.close,false);if(G.mode==='menu')hubRefresh()}});$('shop').addEventListener('click',e=>{const pcl=e.target.closest('[data-pclaim]');if(pcl){passClaim(pcl.dataset.pclaim);shopScr();hubRefresh();return}const cm=e.target.closest('[data-claim]');if(cm){const[a,b]=cm.dataset.claim.split(':');evClaim(a,+b);shopScr();hubRefresh();return}const t=e.target.closest('[data-t]');if(t){shopScr(t.dataset.t);return}const b=e.target.closest('[data-buy]');if(b)buy(b.dataset.buy)});$('shopList').addEventListener('click',e=>{const pk=e.target.closest('[data-pick]');if(pk){save.sel=pk.dataset.pick;persist();sfx('ui');shopScr();hubRefresh();return}const mc=e.target.closest('[data-mclaim]');if(mc){mcardClaim();shopScr();hubRefresh();return}const mi=e.target.closest('[data-mis]');if(mi){const[t,i]=mi.dataset.mis.split(':');misClaim(t,+i);shopScr();hubRefresh()}});
 $('skins').addEventListener('click',e=>{const gt=e.target.closest('[data-g]');if(gt){skinScr(gt.dataset.g);return}const ww=e.target.closest('[data-wwear]');if(ww){(save.wpn=save.wpn||{})[save.sel]=ww.dataset.wwear||null;persist();sfx('ui');skinScr();return}const aw=e.target.closest('[data-awear]');if(aw){(save.acc=save.acc||{})[save.sel]=aw.dataset.awear||null;persist();sfx('ui');skinScr();return}const w=e.target.closest('[data-wear]');if(w){save.skin=save.skin||{};save.skin[save.sel]=w.dataset.wear||null;persist();skinScr();return}const b=e.target.closest('[data-skbuy]');if(b&&KRIS()>=500){save.kris=KRIS()-500;(save.skins=save.skins||{})[b.dataset.skbuy]=1;save.skin=save.skin||{};save.skin[save.sel]=b.dataset.skbuy;persist();sfx('coin');skinScr();return}const sh=e.target.closest('[data-shop]');if(sh){dlg('skins',false);shopScr(sh.dataset.shop)}});const goreL=()=>{$('bGore').textContent='Darah: '+(save.gore?'Nyala':'Mati')};goreL();$('bGore').onclick=()=>{save.gore=save.gore?0:1;persist();goreL()};$('spGo').onclick=()=>{dlg('spop',false);const i=G.popI;startStage(i);if(!save.seen[i]){save.seen[i]=1;persist();storyStart(i,()=>{})}};$('spChg').onclick=()=>{dlg('spop',false);heroesScr()};$('story').addEventListener('click',e=>{if(e.target.id==='stSkip')storyNext(true);else storyNext()});$('rvGo').onclick=()=>{au();reviveDo()};$('rvNo').onclick=()=>{dlg('revive',false);G.mode='play';endStage(false)};$('rvBuy').onclick=()=>{shopScr('kris')};
 $('bSnd').onclick=()=>{au();setMute(!save.mute)};
 const gfxLbl=()=>{const g=window.__gfx||'anime';$('bGfx').textContent=g==='anime'?'Grafis: Anime':g==='3d'?(K3.fail?'Grafis: 3D (tak didukung)':K3.ok?'Grafis: 3D':'Grafis: 3D (memuat…)'):'Grafis: Vektor'};
