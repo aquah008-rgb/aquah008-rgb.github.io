@@ -3934,7 +3934,7 @@ const DTIER=[
  {n:'Mudah',lv:1,r:800,tel:1.32,dm:.55,hp:.7,sc:.76,col:'#7dff9a',bg:1,ai:.25},
  {n:'Normal',lv:5,r:1500,tel:1.14,dm:.70,hp:.72,sc:.79,col:'#5ac8ff',bg:3,ai:.5},
  {n:'Sulit',lv:10,r:3000,tel:1.10,dm:.56,hp:.56,sc:.82,col:'#ffb35a',bg:5,ai:.62},
- {n:'Neraka',lv:15,r:5000,tel:1.04,dm:.50,hp:.45,sc:.86,col:'#ff4a6a',bg:6,ai:.82}];
+ {n:'Neraka',lv:15,r:5000,tel:.97,dm:.545,hp:.47,sc:.86,col:'#ff4a6a',bg:6,ai:.92,hell:1}];
 /* 8 aksi: telegraph · active · recovery (detik), dm = % HP pemain, po = kerusakan zirah */
 let DACT={
  BASIC:{n:'Hantaman Gada',tel:.30,act:.18,rec:.30,dm:.065,fr:0,tf:1,rng:150,kb:260},
@@ -3986,7 +3986,7 @@ const mPuff=(x,y,n,s)=>{for(let i=0;i<n;i++)part(x+rnd(-34,34),y+rnd(-60,40),rnd
 function mReset(){G.ms=[];G.mf=[];G.mh=[];G.mb=[]}
 
 function mPick(e){const D=e.D,p=pl,T=G.duel.T,dist=Math.abs(p.x-e.x),M=D.mem,a=T.ai,W={};
- if(D.ph===3&&D.ultCd<=0)W.ULTIMATE=6;
+ if((D.ph===3||T.hell&&D.ph===2)&&D.ultCd<=0)W.ULTIMATE=6;
  if(dist<165){W.BASIC=3;W.SKILL_3=1.3+M.spam*1.3*a;W.GUARD=.9+M.spam*3*a;W.HOLD=1.2;W.DASH=.3;W.SKILL_4=.4+M.air*a}
  else if(dist<360){W.DASH=1.5;W.SKILL_2=2.2;W.SKILL_1=1.4+M.dash*a;W.SKILL_5=1.3;W.SKILL_4=.9+M.air*a}
  else{W.SKILL_5=2+M.far*a;W.SKILL_1=2+M.far*a;W.SKILL_4=1.7;W.DASH=1.2;W.SKILL_2=1}
@@ -4104,7 +4104,7 @@ const KTAL=(()=>{const c=document.createElement('canvas');c.width=52;c.height=84
 function kTal(x,y,s,a,al,gl){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.globalAlpha*=al==null?1:al;if(gl&&!LITE){ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba(255,120,210,'+.28*gl+')';ctx.beginPath();ctx.ellipse(0,0,30*s,46*s,0,0,7);ctx.fill();ctx.globalCompositeOperation='source-over'}ctx.drawImage(KTAL,-26*s,-42*s,52*s,84*s);ctx.restore()}
 
 function kPick(e){const D=e.D,p=pl,T=G.duel.T,dist=Math.abs(p.x-e.x),M=D.mem,a=T.ai,W={};
- if(D.ph===3&&D.ultCd<=0)W.ULTIMATE=6;
+ if((D.ph===3||T.hell&&D.ph===2)&&D.ultCd<=0)W.ULTIMATE=6;
  if(dist<165){W.BASIC=3;W.HOLD=1.3+M.spam*a;W.DASH=1+M.spam*1.8*a;W.SKILL_1=1;W.SKILL_4=.6}
  else if(dist<360){W.SKILL_5=2;W.SKILL_2=1.7;W.SKILL_1=1.5;W.SKILL_3=1.2+M.air*a;W.DASH=1.2;W.SKILL_4=1;W.BASIC=.3}
  else{W.SKILL_2=2;W.SKILL_5=1.5;W.SKILL_3=1.6;W.SKILL_4=1.5;W.SKILL_1=1.4;W.DASH=1}
@@ -4208,7 +4208,7 @@ function tFeather(x,y,vx,vy,o){G.df.push(Object.assign({x,y,vx,vy,t:0,life:2.2,d
 function tPuff(x,y,n,s){for(let i=0;i<n;i++)part(x+rnd(-30,30),y+rnd(-60,40),rnd(-s,s),rnd(-s,s*.4),rnd(.5,1),rnd(4,8),i%3?'#1c1626':'#8a5ae0',i%3?'rock':'glow',i%3?420:0)}
 
 function tPick(e){const D=e.D,p=pl,T=G.duel.T,dist=Math.abs(p.x-e.x),M=D.mem,a=T.ai,W={};
- if(D.ph===3&&D.ultCd<=0)W.ULTIMATE=6;
+ if((D.ph===3||T.hell&&D.ph===2)&&D.ultCd<=0)W.ULTIMATE=6;
  if(dist<160){W.BASIC=3;W.SKILL_3=1.5+M.spam*2.4*a;W.HOLD=1.2+M.spam*1.4*a;W.DASH=1+M.spam*a;W.SKILL_5=.5+M.spam*a;W.SKILL_4=.4}
  else if(dist<360){W.DASH=2;W.SKILL_2=2.2;W.SKILL_1=1.5+M.dash*a;W.SKILL_4=1+M.air*a;W.SKILL_5=1}
  else{W.SKILL_2=1.6;W.SKILL_4=2+M.far*a;W.SKILL_5=2+M.far*1.8*a;W.DASH=1.4;W.SKILL_1=1.2}
@@ -4307,7 +4307,7 @@ function dHit(e,A,mul,kb){const p=pl,D=e.D;if(p.state==='dead'||G.won)return;con
 function dRange(e,r,back,hy){const p=pl,dx=(p.x-e.x)*e.f;return dx>-(back||40)&&dx<r&&p.y>GY-(hy||150)}
 
 function dPick(e){if(isT())return tPick(e);if(isM())return mPick(e);if(isK())return kPick(e);const D=e.D,p=pl,T=G.duel.T,dist=Math.abs(p.x-e.x),M=D.mem,a=T.ai,W={};
- if(D.ph===3&&D.ultCd<=0&&T.lv>=1)W.ULTIMATE=5;
+ if((D.ph===3||T.hell&&D.ph===2)&&D.ultCd<=0)W.ULTIMATE=5;
  if(dist<150){W.BASIC=3;W.HOLD=1.6+M.spam*2.2*a;W.SKILL_3=1.6+M.air*4*a;W.SKILL_1=1+M.spam*2.6*a;W.DASH=.4}
  else if(dist<340){W.DASH=2;W.SKILL_2=2+M.dash*.8*a;W.SKILL_1=.8;W.SKILL_3=.8+M.air*2*a;W.BASIC=.6}
  else{W.DASH=2+M.far*a;W.SKILL_4=2.2+M.far*1.6*a;W.SKILL_2=1.4}
@@ -4317,7 +4317,7 @@ function dPick(e){if(isT())return tPick(e);if(isM())return mPick(e);if(isK())ret
 function dStart(e,k){const D=e.D,A=DACT[k],T=G.duel.T;D.st=k;D.t=0;D.hit=false;D.feint=false;D.sit=0;D.mv=null;D.sink=0;D.hv=0;D.jx=e.x;D.jp=0;e.f=pl.x>e.x?1:-1;D.last.unshift(k);D.last.length=3;
  let tel=A.tel*T.tel*(D.ph===2?.92:D.ph===3?.84:1);if(k==='HOLD'||k==='SKILL_2'){if(T.ai>=.8&&D.ph>=2&&Math.random()<.22){D.feint=true}if(Math.random()<.3*T.ai)tel*=rnd(1.1,1.45)}if(isT()){if(k==='SKILL_4'&&D.last[1]==='SKILL_4')tel*=.72;D.fly=k==='SKILL_5'?GY-150:null;D.shots=0}
  D.tel=Math.max(.2,tel);D.act=A.act;D.rec=A.rec*(D.ph===3?.8:1)*(T.tel>1.1?1.15:1);D.x0=e.x;
- if(k==='ULTIMATE'){D.ultCd=20;G.duel.cut=G.t;G.hs=Math.max(G.hs,.95);sfx('roar');shake(16);D.ult={n:0,t:0}}
+ if(k==='ULTIMATE'){D.ultCd=T.hell?15:20;G.duel.cut=G.t;G.hs=Math.max(G.hs,.95);sfx('roar');shake(16);D.ult={n:0,t:0}}
  if(k==='SKILL_4'){D.tx=pl.x}
  if(A.n&&k!=='BASIC'&&k!=='DASH'&&Math.random()<.75)ftext(e.x,e.y-250,A.n,isT()?'#d8b8ff':isM()?'#a8fff0':isK()?'#ffc0e6':D.ph===3?'#ff4a4a':'#ffb35a',20);
  if(k==='HOLD'||(k==='SKILL_1'&&!isT()))sfx('roar')}
@@ -4349,6 +4349,8 @@ function dPhase(e,ph){const D=e.D;D.mv=null;D.hv=0;D.ph=ph;D.st='ROAR';D.t=0;D.i
  const p=pl;if(Math.abs(p.x-e.x)<300&&p.state!=='dead'){p.vx=(p.x<e.x?-1:1)*560;p.vy=-300;p.ground=false}
  for(let i=0;i<6;i++)D.wounds.push([rnd(-40,40),rnd(-210,-70),rnd(-1,1),rnd(14,30)]);if(ph===3)D.ultCd=2.5}
 
+/* khusus Neraka: amukan saat HP hampir habis */
+function dRage(e){const D=e.D,p=pl;D.rage=1;D.st='ROAR';D.t=.25;D.inv=1;D.arm=e.pmax;D.seq=[];D.fly=null;D.dmf*=1.1;D.ultCd=Math.min(D.ultCd,4);e.vx=0;sfx('roar');sfx('roar');shake(26);vib(110);G.hs=Math.max(G.hs,.12);impact(.08,e.x,e.y-120,'#ff1a2a');G.msg='AMUKAN TERAKHIR!';G.msgT=1.8;G.fx.push({k:'ring',x:e.x,y:GY-100,t:0,d:.7,col:'#ff2a3a',r:520});if(Math.abs(p.x-e.x)<280&&p.state!=='dead'){p.vx=(p.x<e.x?-1:1)*560;p.vy=-300;p.ground=false}}
 function dStagger(e,why){const D=e.D,T=G.duel.T;D.mv=null;D.hv=0;D.fly=null;D.seq=[];if(isT()){G.tc=[];G.tb=null}if(isM())G.mh=[];if(isK()){G.kr=[];G.ke=null;G.kc=null;G.kb=[]}D.st='STAG';D.t=0;D.stag=Math.max(1.5,2.3-T.lv*.05);D.arm=0;e.vx=-e.f*180;dKick(e,-e.f,620);sfx('clash');sfx('heavy');shake(18);G.hs=Math.max(G.hs,.12);impact(.05,e.x,e.y-120,'#ffffff');
  ftext(e.x,e.y-260,why||'ZIRAH HANCUR!','#ffffff',30);for(let i=0;i<18;i++)part(e.x+rnd(-50,50),e.y-rnd(60,200),rnd(-420,420),rnd(-520,-120),rnd(.6,1.1),rnd(5,10),i%3?'#3a3a44':'#c9a040','rock',1500);
  if(e.hp<=e.maxhp*.22)ftext(e.x,e.y-300,'EKSEKUSI SIAP!','#ff2a2a',26)}
@@ -4382,6 +4384,8 @@ function duelUpd(e,dt){const D=e.D,p=pl,z=G.zones[0],T=G.duel.T;e.t+=dt;e.flash-
  if(p.state==='attack'&&dist<170)M.spam+=dt*1.6;if(!p.ground)M.air+=dt*1.2;if(p.state==='dash')M.dash+=dt*3;if(dist>360)M.far+=dt;
  if(D.st!=='STAG'&&D.st!=='EXE'){if(D.regen>0)D.regen-=dt;else D.arm=Math.min(e.pmax,D.arm+e.pmax*.15*dt)}
  if(D.st!=='REV'&&D.st!=='ROAR'&&D.st!=='EXE'&&D.st!=='INTRO'&&D.st!=='ULTIMATE'&&D.st!=='STAG'){if(D.ph===1&&e.hp<e.maxhp*.6){dPhase(e,2);return}if(D.ph===2&&e.hp<e.maxhp*.3){dPhase(e,3);return}}
+ if(T.hell&&!D.rage&&D.ph===3&&e.hp<e.maxhp*.2&&D.st!=='REV'&&D.st!=='ROAR'&&D.st!=='EXE'&&D.st!=='STAG'&&D.st!=='ULTIMATE'&&D.st!=='SKILL_4'&&!D.mv){dRage(e);return}
+ if(D.rage&&Math.random()<.6)part(e.x+rnd(-60,60),e.y-rnd(0,40),rnd(-20,20),-rnd(180,380),.5,rnd(4,8),Math.random()<.6?'#ff2a3a':'#ffb03a','flame',-60);
  if(D.ph===3&&Math.random()<.5)part(e.x+rnd(-50,50),e.y-rnd(20,230),rnd(-20,20),-rnd(80,160),.5,rnd(3,7),Math.random()<.5?dB().C.a:dB().C.c,dB().C.pt,-60);
  if(D.ph>=2&&Math.random()<.12)part(e.x+rnd(-30,30),e.y-rnd(90,180),rnd(-40,40),rnd(-40,40),.5,rnd(2,3),BLD[(Math.random()*4)|0],'dot',1200);
  const st=D.st;
@@ -4406,7 +4410,7 @@ function duelUpd(e,dt){const D=e.D,p=pl,z=G.zones[0],T=G.duel.T;e.t+=dt;e.flash-
    if(isT())tTick(e,dt);else if(isM()){mTick(e,dt);if(D.st!==st)return}else if(isK())kTick(e,dt);else if(st==='DASH'||st==='SKILL_2'){if(!D.hit2&&Math.abs(p.x-e.x)<A.rng&&p.y>GY-150){D.hit2=true;dHit(e,A)}if(Math.random()<.9)part(e.x-e.f*rnd(20,90),e.y-rnd(40,200),-e.f*200,rnd(-60,20),.35,rnd(6,12),st==='SKILL_2'?'#ff7a1a':'rgba(140,30,30,.5)',st==='SKILL_2'?'flame':'smoke',0);if(st==='SKILL_2'&&Math.random()<.5)G.dz.push({x:e.x,w:40,t:0,d:1.2,tk:0})}
    if(st==='ULTIMATE'&&!isT()&&!isM()&&!isK())dUlt(e,dt)}
   else if(t<D.tel+D.act+D.rec){e.vx*=Math.pow(.004,dt);D.hit2=false;D.fly=null}
-  else{D.st='IDLE';D.hit2=false;D.ai=Math.max(.32,(.98-T.lv*.02)*(D.ph===3?.78:D.ph===2?.85:1)*(T.tel>1.2?1.35:1));if(D.seq.length)D.ai=.1}}
+  else{D.st='IDLE';D.hit2=false;D.ai=Math.max(T.hell?.24:.32,(.98-T.lv*.02)*(D.ph===3?.78:D.ph===2?.85:1)*(T.tel>1.2?1.35:1)*(T.hell?D.rage?.55:.8:1));if(T.hell&&!D.seq.length&&dist<230&&st!=='ULTIMATE'&&D.last[1]!=='BASIC'&&st!=='BASIC'&&Math.random()<(D.rage?.5:.28))D.seq=['BASIC'];if(D.seq.length)D.ai=.1}}
  e.x+=e.vx*dt;if(D.fly!=null){e.y+=(D.fly-e.y)*Math.min(1,dt*7);e.vy=0}else if(st!=='SKILL_4'||D.t>=D.tel){if(e.y<GY){e.vy=(e.vy||0)+1800*dt;e.y=Math.min(GY,e.y+e.vy*dt)}else{if((e.vy||0)>260)dMo(e).sv-=3.2;e.y=GY;e.vy=0}}
  e.x=Math.max(z.x+60,Math.min(z.x+AW-60,e.x));e.ground=e.y>=GY-1;
  if(isT())tHaz(e,dt);if(isM())mHaz(e,dt);if(isK())kHaz(e,dt);
@@ -4515,7 +4519,7 @@ function drawDuel(e,flat){if(!G.duel)return;const D=e.D,T=G.duel.T,sc=T.sc;
 function duelHUD(b){const D=b.D;if(!D)return;const x=W/2-210;
  ctx.fillStyle='rgba(255,255,255,.75)';[.6,.3].forEach(f=>ctx.fillRect(x+420*f-1,64,2,16));
  ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(x,82,420,6);const st=D.st==='STAG';ctx.fillStyle=st?`rgba(255,60,60,${.6+.4*Math.sin(G.t*18)})`:'#e8d8b0';ctx.fillRect(x,82,420*(st?D.stag/2.3:D.arm/b.pmax),6);
- ctx.font='600 11px Kanit';ctx.textAlign='left';ctx.fillStyle=st?'#ff8a8a':'#e8d8b0';ctx.fillText(st?'TERBUKA! serang sekarang':'ZIRAH',x,100);ctx.textAlign='right';ctx.fillStyle=G.duel.T.col;ctx.fillText(G.duel.T.n.toUpperCase()+' · LV '+G.duel.T.lv+' · FASE '+D.ph,x+420,100);ctx.textAlign='center'}
+ ctx.font='600 11px Kanit';ctx.textAlign='left';ctx.fillStyle=st?'#ff8a8a':'#e8d8b0';ctx.fillText(st?'TERBUKA! serang sekarang':'ZIRAH',x,100);ctx.textAlign='right';ctx.fillStyle=G.duel.T.col;ctx.fillText(G.duel.T.n.toUpperCase()+' · LV '+G.duel.T.lv+' · '+(D.rage?'AMUKAN':'FASE '+D.ph),x+420,100);ctx.textAlign='center'}
 
 function duelOverlay(){if(!G.duel)return;const now=G.t,DB=dB(),DCUT=DB.cut,CT=DB.ct;
  if(now-G.duel.cut<1.0&&ok(DCUT)){const k=(now-G.duel.cut)/1.0,a=k<.15?k/.15:k>.8?(1-k)/.2:1;ctx.save();ctx.globalAlpha=a*.85;ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);ctx.globalAlpha=a;
@@ -4574,7 +4578,7 @@ function duelScr(){const W0=duelWk(),pv=!!G.dView&&DBOSSES.length>1,B=dBossAt(pv
  $('dName').innerHTML=B.n+`<i>${B.sub.toUpperCase()}</i>`;$('dView').innerHTML=DBOSSES.length>1?DBOSSES.map((_,k)=>`<button class="${(G.dView||0)===k?'sel':''}" data-dview="${k}">${k===0?'Minggu ini':dDate(k)}</button>`).join(''):'';$('dTags').innerHTML=B.tags.map(t=>`<em>${t}</em>`).join('');$('dRyo').textContent='Ryo '+save.ryo.toLocaleString('id-ID');
  $('duelSub').textContent='1 lawan 1 · AI · ganti bos & reset hadiah: '+dWeekLeft();$('duelPick').innerHTML=duelPickHTML();
  const T=DTIER[G.dSel],dn=!!W0.c[G.dSel];$('dInfo').innerHTML=`<b style="color:${T.col}">${T.n}</b> · Lv ${T.lv}<br>${pv?'Latihan · resmi datang '+dDate(G.dView):dn?'Hadiah minggu ini sudah diambil':'Hadiah pertama: <b style="color:#ffd24a">'+T.r.toLocaleString('id-ID')+' Ryo</b>'}`;$('dGo').textContent=pv?'LATIHAN':'TANTANG';
- $('duelList').innerHTML=DTIER.map((T,i)=>{const op=pv||duelOpen(i),dn=!pv&&!!W0.c[i];return`<button class="dT${i===G.dSel?' sel':''}${op?'':' lk'}${dn?' dn':''}" data-dtier="${i}" style="--c:${T.col}"><b>${T.n}</b><span>Lv ${T.lv}</span><em>${pv?'latihan':dn?'✓ diambil':T.r.toLocaleString('id-ID')+' Ryo'}</em>${op?'':'<span class="dLk">🔒</span>'}</button>`}).join('')}
+ $('duelList').innerHTML=DTIER.map((T,i)=>{const op=pv||duelOpen(i),dn=!pv&&!!W0.c[i];return`<button class="dT${i===G.dSel?' sel':''}${op?'':' lk'}${dn?' dn':''}" data-dtier="${i}" style="--c:${T.col}"><b>${T.n}</b><span>Lv ${T.lv}${T.hell?' · Amukan':''}</span><em>${pv?'latihan':dn?'✓ diambil':T.r.toLocaleString('id-ID')+' Ryo'}</em>${op?'':'<span class="dLk">🔒</span>'}</button>`}).join('')}
 
 /* ---------- loop ---------- */
 let last=0;
