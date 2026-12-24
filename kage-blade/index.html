@@ -2423,7 +2423,7 @@ function drawEclipseHalo(){const p=pl;if(!p||p.h.id!=='kage'||p.h.skin!=='mahkot
 
 /* ---------- v1.17: akun Google / Facebook + simpan progres di cloud (Firebase) ---------- */
 // Isi dari Firebase console > Project settings > Your apps > Web app (nilai ini publik, bukan rahasia)
-const FBC={apiKey:'',authDomain:'',projectId:'',appId:''};
+const FBC={apiKey:'AIzaSyCmB1acaCiji-8gueZR_Uj0BAW0vM7MARI',authDomain:'kage-blade.firebaseapp.com',projectId:'kage-blade',appId:'1:922171316034:web:9a369dc79fd8dd21425adb',storageBucket:'kage-blade.firebasestorage.app',messagingSenderId:'922171316034'};
 const FBV='13.5.0',FBU=m=>`https://www.gstatic.com/firebasejs/${FBV}/firebase-${m}.js`;
 const ACC={on:!!(FBC.apiKey&&FBC.projectId),user:null,dirty:0,t:null,busy:0,cloud:null};
 let FB=null;window.__ACC=ACC;
@@ -2432,7 +2432,7 @@ async function fbInit(){if(FB)return FB;if(!ACC.on)throw{code:'off'};const[A,U,F
  U.onAuthStateChanged(FB.auth,u=>{ACC.user=u;accUI();if(u)cloudSync().catch(accErr)});return FB}
 function accErr(e){const c=(e&&e.code)||String(e);ACC.busy=0;accUI();
  if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request')return;
- const M={'off':'Login akun belum aktif','auth/unauthorized-domain':'Login hanya bisa di website atau aplikasi Kage Blade','auth/account-exists-with-different-credential':'Email ini sudah terhubung lewat login lain. Masuk dengan cara yang dulu kamu pakai','auth/network-request-failed':'Tidak ada internet','auth/popup-blocked':'Jendela login diblokir browser. Izinkan pop-up lalu coba lagi','auth/requires-recent-login':'Demi keamanan, keluar lalu masuk lagi sebelum menghapus akun','permission-denied':'Penyimpanan cloud menolak akses. Cek aturan Firestore'};
+ const M={'off':'Login akun belum aktif','auth/unauthorized-domain':'Login hanya bisa di website atau aplikasi Kage Blade','auth/account-exists-with-different-credential':'Email ini sudah terhubung lewat login lain. Masuk dengan cara yang dulu kamu pakai','auth/network-request-failed':'Tidak ada internet','auth/popup-blocked':'Jendela login diblokir browser. Izinkan pop-up lalu coba lagi','auth/requires-recent-login':'Demi keamanan, keluar lalu masuk lagi sebelum menghapus akun','permission-denied':'Penyimpanan cloud menolak akses. Cek aturan Firestore','auth/operation-not-allowed':'Login ini belum dinyalakan di Firebase','auth/invalid-api-key':'Kunci Firebase salah ketik','auth/api-key-not-valid.-please-pass-a-valid-api-key.':'Kunci Firebase salah ketik','failed-precondition':'Database Firestore belum dibuat','unavailable':'Server cloud tidak terjangkau. Coba lagi nanti'};
  toast(M[c]||('Gagal: '+c))}
 async function accLogin(kind){if(ACC.busy)return;ACC.busy=1;accUI();try{await fbInit();const P=kind==='fb'?new FB.U.FacebookAuthProvider():new FB.U.GoogleAuthProvider();if(kind!=='fb')P.setCustomParameters({prompt:'select_account'});await FB.U.signInWithPopup(FB.auth,P);sfx('coin')}catch(e){accErr(e)}ACC.busy=0;accUI()}
 async function accLogout(){try{await fbInit();if(ACC.dirty)await cloudPush();await FB.U.signOut(FB.auth);toast('Keluar dari akun. Progres tetap ada di HP ini')}catch(e){accErr(e)}}
