@@ -3944,8 +3944,8 @@ let DACT={
  SKILL_4:{n:'Neraka Jatuh',tel:.85,act:.30,rec:.44,dm:.12,fr:6,tf:1,rng:165,kb:420},
  ULTIMATE:{n:'Gerhana Neraka',tel:.80,act:2.3,rec:.6,dm:.10,fr:0,tf:3,rng:240,kb:420}};
 /* ---------- v1.37: bos minggu ke-2 · KUROHANE, Tengu Badai Hitam ---------- */
-const TIMG=new Image(),TBASE=new Image(),TCUT=new Image();let TLD=0;
-function tLoad(){if(TLD)return;TLD=1;TIMG.src='assets/duel/tengu_atk.webp?v=137';TBASE.src='assets/duel/tengu_base.webp?v=137';TCUT.src='assets/duel/tengu_cut.webp?v=137'}
+const TIMG=new Image(),TBASE=new Image(),TCUT=new Image(),TSWG=new Image();let TLD=0;
+function tLoad(){if(TLD)return;TLD=1;TIMG.src='assets/duel/tengu_atk.webp?v=137';TBASE.src='assets/duel/tengu_base.webp?v=137';TCUT.src='assets/duel/tengu_cut.webp?v=137';TSWG.src='assets/duel/tengu_swing.webp?v=139'}
 const TACT={
  BASIC:{n:'Tebasan Gagak',tel:.26,act:.16,rec:.24,dm:.055,fr:0,tf:1,rng:175,kb:220},
  HOLD:{n:'Naginata Fajar',tel:.74,act:.22,rec:.42,dm:.11,fr:0,tf:1,rng:200,kb:380,parry:.24,big:1},
@@ -3960,7 +3960,7 @@ const FIRE={hi:'255,240,180',mid:'255,180,60',lo:'255,60,10',a:'#ff6a1a',b:'#ff8
  WIND={hi:'245,232,255',mid:'190,130,255',lo:'96,40,210',a:'#a060ff',b:'#c08aff',c:'#e6d0ff',tint:'18,0,44',pt:'glow'};
 const DBD={
  oni:{sfx:'#ff4a4a',nm:'AKAONI · Duelis Oni Merah',acts:DACT,img:DIMG,fr:DFR,ak:1,base:DBASE,bf:DBF,bk:DBK,cut:DCUT,C:FIRE,hp:.82,dm:.84,arm:.95,ct:['GERHANA','NERAKA','lompati gelombang api!'],p2:'DARAH MENDIDIH!',p3:'KEBANGKITAN IBLIS!',tip:'Hindari dengan DASH · serang saat kilau TANGKIS · hancurkan zirahnya'},
- tengu:{sfx:'#c79aff',nm:'KUROHANE · Tengu Badai Hitam',acts:TACT,img:TIMG,fr:[[0,402,381,174,364],[404,401,410,225,392],[807,401,340,159,324],[1210,483,429,229,412],[1695,444,455,142,468],[2141,430,382,219,363],[2573,343,478,146,462]],ak:.63,base:TBASE,bf:[[0,248,490,127,476],[250,323,399,141,387],[575,298,403,153,391],[875,283,410,133,397],[1160,302,403,145,392],[1464,276,410,129,398],[1742,240,457,119,442],[1984,452,166,254,128]],bk:.635,cut:TCUT,C:WIND,hp:.9,arm:.82,ct:['BADAI','SERIBU GAGAK','lompat = gagak bawah · diam = gagak atas'],p2:'SAYAP TERBUKA!',p3:'ROH GAGAK BANGKIT!',tip:'Dia cepat & suka terbang · jauhi pusaran · tangkis naginata berkilau emas'}};
+ tengu:{sfx:'#c79aff',nm:'KUROHANE · Tengu Badai Hitam',acts:TACT,img:TIMG,fr:[[0,402,381,174,364],[404,401,410,225,392],[807,401,340,159,324],[1210,483,429,229,412],[1695,444,455,142,468],[2141,430,382,219,363],[2573,343,478,146,462]],ak:.63,base:TBASE,bf:[[0,248,490,127,476],[250,323,399,141,387],[575,298,403,153,391],[875,283,410,133,397],[1160,302,403,145,392],[1464,276,410,129,398],[1742,240,457,119,442],[1984,452,166,254,128]],bk:.635,sw:TSWG,sf:[[0,348,436,147,421],[350,334,460,186,442],[686,343,469,186,451],[1031,337,494,147,476],[1370,405,518,214,501],[1777,467,360,137,347],[2246,487,367,138,358]],sk:.62,cut:TCUT,C:WIND,hp:.9,arm:.82,ct:['BADAI','SERIBU GAGAK','lompat = gagak bawah · diam = gagak atas'],p2:'SAYAP TERBUKA!',p3:'ROH GAGAK BANGKIT!',tip:'Dia cepat & suka terbang · jauhi pusaran · tangkis naginata berkilau emas'}};
 const dB=()=>(G.duel&&G.duel.B)||DBD.oni,isT=()=>!!(G.duel&&G.duel.bid==='tengu');
 function dUse(id){const B=DBD[id]||DBD.oni;DACT=B.acts;return B}
 const tLim=x=>Math.max(G.zones[0].x+80,Math.min(G.zones[0].x+AW-80,x));
@@ -3984,7 +3984,7 @@ function tCombo(e,k){const D=e.D,T=G.duel.T,cm=(D.ph>=2?.6:.25)*(.4+T.ai*.8),r=M
  else if(k==='SKILL_2')D.seq=r<cm*.6?['SKILL_3']:[]}
 
 function tActive(e,k){const D=e.D,A=TACT[k],f=e.f,p=pl;
- if(k==='BASIC'){e.vx=f*230;sfx('slash');shake(6);G.fx.push({k:'xslash',x:e.x+f*110,y:e.y-90,f,t:0,d:.22,col:'#c79aff'});if(dRange(e,A.rng))dHit(e,A)}
+ if(k==='BASIC'){e.vx=f*230;sfx('slash');shake(6);if(dRange(e,A.rng))dHit(e,A)}
  else if(k==='HOLD'){e.vx=f*320;sfx('slash');sfx('heavy');shake(15);vib(40);G.hs=Math.max(G.hs,.07);G.fx.push({k:'ring',x:e.x+f*110,y:GY-50,t:0,d:.45,col:'#ffd86a',r:210});if(dRange(e,A.rng,50,200))dHit(e,A);
   G.dw.push({x:e.x+f*90,vx:f*640,life:1.2,hit:false,dm:.06,h:66});if(D.ph>=2)later(.22,()=>{if(!e.dead&&G.duel)G.dw.push({x:e.x+f*90,vx:f*640,life:1.2,hit:false,dm:.05,h:66})})}
  else if(k==='DASH'){D.side=Math.sign(p.x-e.x)||f;e.f=D.side;e.vx=D.side*Math.max(900,Math.min(1500,(Math.abs(p.x-e.x)+150)/.24));sfx('dash');speedLines(.25);tPuff(e.x,GY-80,10,260)}
@@ -4037,7 +4037,9 @@ function tCrow(x,y,s,f,t,al,big){ctx.save();ctx.translate(x,y);ctx.scale(f*s,s);
 function tDrawBack(e,sc){const D=e.D;
  for(const q of G.tg)dfrDraw(q.fr,q.x,q.y,q.f,sc,.45*(1-q.t/.28),null);
  for(const q of G.tv){const a=q.t<.45?q.t/.45:Math.max(0,1-Math.max(0,q.t-q.d)/.3);if(q.t<.45){mark(q.x,q.t/.45);continue}ctx.save();ctx.globalAlpha=a;for(let i=0;i<9;i++){const k=i/8,y=GY-6-k*220,r=18+k*62,o=Math.sin(G.t*5+k*4)*10*k,s=G.t*13+i*1.3;ctx.strokeStyle=i%3===0?'rgba(235,215,255,.85)':i%3===1?'rgba(150,95,240,.75)':'rgba(40,24,64,.85)';ctx.lineWidth=7-k*3;ctx.beginPath();ctx.ellipse(q.x+o,y,r,r*.24,0,s,s+4.1);ctx.stroke()}ctx.restore()}}
-function tDrawFront(e){const D=e.D;
+function tDrawFront(e){const D=e.D,at=D.t-D.tel;
+ if((D.st==='BASIC'||D.st==='HOLD')&&at>=0&&at<.24){const k=at/.24,eo=q=>1-Math.pow(1-Math.min(1,Math.max(0,q)),3),a0=-2.2,a1=.72,hd=a0+(a1-a0)*eo(k*2.4),tl=a0+(a1-a0)*eo((k-.25)*1.5),g=D.st==='HOLD',N=16;ctx.save();ctx.translate(e.x+e.f*14,e.y-88);ctx.scale(e.f,.84);ctx.globalCompositeOperation='lighter';ctx.globalAlpha=1-Math.pow(k,3);
+  for(const[w,o,c]of[[62,8,g?'rgba(255,170,40,.38)':'rgba(120,60,235,.42)'],[36,3,g?'rgba(255,220,120,.6)':'rgba(180,125,255,.62)'],[11,0,'rgba(255,255,255,.95)']]){const P=[],Q=[];for(let i=0;i<=N;i++){const u=i/N,a=tl+(hd-tl)*u,ww=w*Math.pow(u,1.3)*Math.min(1,(1-u)*7+.12),R1=150+o*u,R2=R1-ww;P.push([Math.cos(a)*R1,Math.sin(a)*R1]);Q.push([Math.cos(a)*R2,Math.sin(a)*R2])}ctx.fillStyle=c;ctx.beginPath();P.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));Q.reverse().forEach(p=>ctx.lineTo(p[0],p[1]));ctx.closePath();ctx.fill()}ctx.restore()}
  for(const q of G.df){const an=q.st?Math.atan2(q.vy,q.vx):Math.atan2(q.vy,q.vx);ctx.save();ctx.translate(q.x,q.y);ctx.rotate(an);ctx.globalAlpha=q.st?Math.max(0,1-q.t/.7):1;ctx.fillStyle='#20162e';ctx.strokeStyle='#b48aff';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(20,0);ctx.quadraticCurveTo(4,-8,-18,-4);ctx.lineTo(-13,0);ctx.lineTo(-18,4);ctx.quadraticCurveTo(4,8,20,0);ctx.fill();ctx.stroke();if(!q.st){ctx.strokeStyle='rgba(190,140,255,.45)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-20,0);ctx.lineTo(-54,0);ctx.stroke()}ctx.restore()}
  for(const q of G.tc){const y=q.hi?GY-140:GY-30;if(q.t<0){const k=1+q.t/.42;ctx.save();ctx.fillStyle=`rgba(170,100,255,${.12+.2*k*(.6+.4*Math.sin(G.t*30))})`;ctx.fillRect(G.cam-20,y-24,W+40,48);ctx.font='800 17px Kanit';ctx.textAlign='center';ctx.fillStyle='#f0e0ff';ctx.strokeStyle='#000';ctx.lineWidth=4;ctx.strokeText(q.hi?'DIAM!':'LOMPAT!',pl.x,GY-186);ctx.fillText(q.hi?'DIAM!':'LOMPAT!',pl.x,GY-186);ctx.restore();continue}for(let i=0;i<q.n;i++)tCrow(q.x-q.f*i*62,y+Math.sin(G.t*9+i*2)*6,1.25,q.f,G.t+i,1)}
  if(G.tb){const k=Math.min(1,G.tb.t/.8);mark(G.tb.x,k);const y=-140+Math.pow(k,3)*(GY+20),s=5.2;ctx.save();ctx.translate(G.tb.x,y);ctx.rotate(1.05);ctx.translate(-G.tb.x,-y);ctx.globalCompositeOperation='lighter';tCrow(G.tb.x,y,s,1,G.t,.85,1);ctx.restore()}}
@@ -4045,7 +4047,8 @@ const dS=()=>save.duel=save.duel||{};
 function duelWk(){const D=dS();if(D.w!==WEEK()){D.w=WEEK();D.c={}}D.ever=D.ever||{};D.c=D.c||{};return D}
 const duelOpen=i=>{if(i===0)return true;const E=duelWk().ever,b=(typeof dBoss==='function'?dBoss().id:'oni');return!!(E[b+(i-1)]||(b==='oni'&&E[i-1]))};
 const dWeekLeft=()=>{const d=new Date(),n=new Date(d);n.setHours(0,0,0,0);n.setDate(n.getDate()+((8-n.getDay())%7||7));const ms=n-d;return Math.floor(ms/864e5)+' hari '+Math.floor(ms%864e5/36e5)+' jam'};
-const dfrDraw=(i,x,y,f,sc,al,filt)=>{const B=dB();let I=B.img,F=B.fr[i];if(i>=10&&ok(B.base)){I=B.base;F=B.bf[i-10];sc*=B.bk}else{if(i>=10)F=B.fr[i>=16?3:1];sc*=B.ak}if(!ok(I))return;ctx.save();ctx.translate(x,y);ctx.scale(f*sc,sc);if(al!=null)ctx.globalAlpha=al;if(filt)ctx.filter=filt;ctx.drawImage(I,F[0],0,F[1],F[2],-F[3],-F[4],F[1],F[2]);ctx.restore()};
+const dFrm=(B,i)=>{if(i>=20){if(B.sw&&ok(B.sw))return[B.sw,B.sf[i-20],B.sk];return[B.img,B.fr[i>=25?0:1],B.ak]}if(i>=10)return ok(B.base)?[B.base,B.bf[i-10],B.bk]:[B.img,B.fr[i>=16?3:1],B.ak];return[B.img,B.fr[i],B.ak]};
+const dfrDraw=(i,x,y,f,sc,al,filt)=>{const[I,F,fk]=dFrm(dB(),i);sc*=fk;if(!ok(I))return;ctx.save();ctx.translate(x,y);ctx.scale(f*sc,sc);if(al!=null)ctx.globalAlpha=al;if(filt)ctx.filter=filt;ctx.drawImage(I,F[0],0,F[1],F[2],-F[3],-F[4],F[1],F[2]);ctx.restore()};
 
 function startDuel(ti,bid,prac){const T=DTIER[ti];bid=bid||dBoss().id;if(!T||(!prac&&!duelOpen(ti)))return;if(bid==='tengu')tLoad();const B=dUse(bid);['duel','shop','spop','story'].forEach(d=>{try{dlg(d,false)}catch(_){}});
  startStage(Math.min(9,T.bg),false);TER=[];G.traps=[];G.signs=[];G.hint=0;G.bg=T.bg;G.diff=Math.min(9,T.lv);EN.length=0;
@@ -4172,11 +4175,12 @@ function dMotion(e,dt){const D=e.D,m=dMo(e),st=D.st,t=D.t,T=isT();if(e.dead||dt<
   else if(t<D.tel+D.act){K=560;z=.38;b=62;r=.165;s=1.05;if(st==='DASH'||st==='SKILL_2'){b=26;r=.09;s=.94}if(st==='SKILL_3'){b=Math.sin((t-D.tel)*21)*46;r=Math.sin((t-D.tel)*21)*.09}if(st==='SKILL_1'){b=-8;r=0;s=1.06}
    if(fly){b=v*.04+Math.sin(m.t*4)*8;r=v*.0003;s=1;K=140;flA=48;fl=Math.sin(m.t*11)}else{flA=30;fl=-1}}
   else{const k=Math.min(1,(t-D.tel-D.act)/D.rec);b=26*(1-k);r=.06*(1-k);s=.95+.05*k;K=120;z=.42;flA=8;fl=Math.sin(m.t*2.4)}}
+ if(m.cf>=20&&A){b*=.45;r*=.55;s=1+(s-1)*.5}
  m.fl+=(fl*flA-m.fl)*Math.min(1,dt*16);
  const n=dt>.02?2:1,h=dt/n;for(let i=0;i<n;i++){const C=2*Math.sqrt(K)*z;m.bv+=((b-m.b)*K-m.bv*C)*h;m.b+=m.bv*h;m.rv+=((r-m.r)*K-m.rv*C)*h;m.r+=m.rv*h;m.sv+=((s-m.s)*K*1.2-m.sv*C*1.1)*h;m.s+=m.sv*h}
  m.b=Math.max(-90,Math.min(98,m.b));m.r=Math.max(-.3,Math.min(.3,m.r));m.s=Math.max(.8,Math.min(1.18,m.s));if(m.xt>0)m.xt-=dt}
 /* gambar satu pose dengan tubuh menekuk; titik (0,0) = telapak kaki */
-function dWarp(i,f,sc,m,al,filt){const B=dB();let I=B.img,F=B.fr[i],s=sc*B.ak;if(i>=10&&ok(B.base)){I=B.base;F=B.bf[i-10];s=sc*B.bk}else if(i>=10)F=B.fr[i>=16?3:1];if(!ok(I))return;
+function dWarp(i,f,sc,m,al,filt){const[I,F,fk]=dFrm(dB(),i),s=sc*fk;if(!ok(I))return;
  const R=Math.min(LITE?1.25:2,DPR||1),q=s*R,sw=F[1],sh=F[2],ax=F[3],ay=F[4],PX=100,PT_=60,cw=Math.ceil(sw*q+PX*2*R),ch=Math.ceil(sh*q+(PT_+24)*R);
  let src=I,sx=F[0],sy=0,kx=1,oy=0;
  if(isT()&&Math.abs(m.fl)>1){const aw=Math.ceil(sw*q),ah=Math.ceil(sh*q+80*R);if(MOA.width<aw)MOA.width=aw;if(MOA.height<ah)MOA.height=ah;const c=MOA.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,MOA.width,MOA.height);const N=16,w=sw/N,dy=x=>{const u=(x-ax)/(sw*.5),a=Math.max(0,Math.abs(u)-.16);return m.fl*R*Math.min(1.5,a*a*1.5+a*.3)*(u<0?1:.42)};
@@ -4195,6 +4199,12 @@ function dPose(e){const D=e.D,st=D.st,t=D.t,T=isT();let fr=11,dx=0,dy=0,glow=0;
   if(t<D.tel){const k=t/D.tel;glow=k;fr=A.tf;dx=-e.f*k*12;if(st==='SKILL_4')fr=T?(D.tel-t<.16?6:3):2;if(k<.2&&D.fly==null&&st!=='SKILL_4')fr=11}
   else if(t<D.tel+D.act)fr=u?(D.ult&&D.ult.fr!=null?D.ult.fr:T?3:0):A.fr;
   else{fr=u?(T?6:0):A.fr;if(t-D.tel-D.act>D.rec*.6&&e.y>=GY-4)fr=11}
+  if(T&&dB().sw&&D.fly==null){const q=t/D.tel,a=(t-D.tel)/D.act,c=(t-D.tel-D.act)/D.rec,at=(l,k)=>l[Math.max(0,Math.min(l.length-1,Math.floor(k*l.length)))];
+   if(st==='BASIC'){if(D.last[1]==='BASIC'&&q<1&&!D.sw2)fr=at([26,25,21,22,23,24],q);else fr=q<1?at([20,21,22,23,24,24],q):a<1?(a<.22?24:0):c<.3?25:c<.62?26:c<.85?20:11}
+   else if(st==='HOLD')fr=q<1?(q<.10?20:q<.22?21:q<.34?22:1):a<1?(a<.16?24:0):c<.32?25:c<.66?26:c<.86?20:11;
+   else if(st==='SKILL_3')fr=q<1?at([20,21,22,5],q):a<1?5:c<.45?26:c<.8?20:11;
+   else if(st==='SKILL_2')fr=q<1?at([20,21,1,1],q):a<1?4:c<.6?26:20;
+   else if(st==='DASH'&&a>=1)fr=c<.55?26:20}
   if(D.fly!=null)dy=Math.sin(e.t*4.2)*9}
  return{fr,dx,dy,glow}}
 
@@ -4219,7 +4229,7 @@ function drawDuel(e,flat){if(!G.duel)return;const D=e.D,T=G.duel.T,sc=T.sc;
  if(P.glow>0){ctx.save();ctx.globalCompositeOperation='lighter';const R=150+P.glow*80,g=ctx.createRadialGradient(e.x,e.y-120,10,e.x,e.y-120,R);const pc=(DACT[st]&&DACT[st].parry)?'255,215,90':isT()?'150,80,255':'255,50,20';g.addColorStop(0,`rgba(${pc},${.35*P.glow})`);g.addColorStop(1,`rgba(${pc},0)`);ctx.fillStyle=g;ctx.fillRect(e.x-R,e.y-120-R,R*2,R*2);ctx.restore()}
  const yy=e.dead?GY:e.y;ctx.save();ctx.translate(e.x+P.dx,yy+P.dy);
  if(e.dead){const k=Math.min(1,e.deadT/.16);if(k<1){ctx.rotate(-e.f*k*.9);ctx.translate(0,-Math.sin(k*Math.PI)*26)}else ctx.translate(0,-Math.max(0,Math.sin((e.deadT-.16)*18))*Math.max(0,.4-e.deadT)*30);ctx.globalAlpha=Math.max(0,1-Math.max(0,e.deadT-.5)*1.6)}else{const m=dMo(e);ctx.rotate(m.r*e.f);ctx.scale(1+(1-m.s)*.6,m.s)}
- if(e.dead)dfrDraw(e.deadT<.16?16:17,0,0,e.f,sc,null,fl);else{const m=dMo(e);if(P.fr!==m.cf){m.pf=m.cf;m.cf=P.fr;m.xt=m.xd=(P.fr>=12&&P.fr<16)?.05:.085}dWarp(P.fr,e.f,sc,m,null,fl);if(m.xt>0&&m.pf>=0&&!fl)dfrDraw(m.pf,0,0,e.f,sc,.75*m.xt/m.xd,null)}ctx.restore();
+ if(e.dead)dfrDraw(e.deadT<.16?16:17,0,0,e.f,sc,null,fl);else{const m=dMo(e);if(P.fr!==m.cf){m.pf=m.cf;m.cf=P.fr;m.xt=m.xd=(P.fr>=20||m.pf>=20)?.032:(P.fr>=12&&P.fr<16)?.05:.085}dWarp(P.fr,e.f,sc,m,null,fl);if(m.xt>0&&m.pf>=0&&!fl)dfrDraw(m.pf,0,0,e.f,sc,.75*m.xt/m.xd,null)}ctx.restore();
  // luka & retakan
  if(!e.dead&&D.wounds.length){ctx.save();ctx.globalCompositeOperation='lighter';for(const w of D.wounds){ctx.strokeStyle=isT()?'rgba(200,150,255,.75)':D.ph===3?'rgba(255,90,30,.85)':'rgba(255,140,60,.6)';ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(e.x+w[0]*e.f,e.y+w[1]);ctx.lineTo(e.x+(w[0]+w[2]*w[3])*e.f,e.y+w[1]+w[3]*.6);ctx.stroke()}ctx.restore()}
  // kilau tangkis (parry window)
