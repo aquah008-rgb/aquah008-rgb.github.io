@@ -19,3 +19,12 @@ dan isi folder `kage-blade` (index.html + assets) ke `/home/claude/kageblade`.
 - Titik wajah gambar kecil dicatat di `FCZ`, titik wajah gambar besar toko di `AFX` (keduanya di index.html). Hero atau skin baru harus ditambahkan ke dua daftar itu.
 - `gambar/putih/bersih.py` (fungsi `hapus`) membuang latar putih yang terkurung di sela lengan dan kaki; `tepi.py` (`buang`, `bintik`) membuang pinggiran putih tipis. Pilih bagian putih lewat `lihat.py`, karena baju putih tidak boleh ikut terhapus.
 - Potongan layar jurus pamungkas memakai gambar besar toko (`assets/shop/<id>.webp`), bukan potongan poster.
+
+## Potong ulang skin dari lembar latar hitam dan warna rambut (sejak v1.74)
+
+- Aturan: warna rambut skin mengikuti ninja aslinya (Hana hitam, Aria hijau tua, Kohaku oranye). Baju boleh jauh berbeda, rambut dan wajah tidak.
+- `gambar/putih/kupas.py` memotong lembar mentah berlatar hitam (2576x1449): badan utuh, lubang di sela rambut dan tali bersih, cahaya pedang lembut. Yang perlu diisi untuk skin baru: `PD` (pangkal, ujung, dan jari-jari tiap pedang), `INTI` (satu titik di badan tiap pose), `GLOW` (rentang warna cahaya).
+- `pas.py` / `pasr.py` / `pasc.py` mencocokkan skala dan letak dengan gambar lama, supaya data pose tidak berubah. Hasilnya di `r4.json`, `r4r.json`, `r4c.json`.
+- `hana_r.py`, `aria_r.py`, `kohaku_r.py`, `lari_r.py` berisi poligon rambut tiap pose (0-6 tarung, 7 badan lari) dan tangga warnanya. `rambut.py` (`warnai`) memetakan terang-gelap lama ke warna baru.
+- `pasang3.py` menulis semua gambar ketiga skin (strip tarung, badan lari, kartu kecil, gambar toko) dan `meta174.json` (data `SPF`).
+- `tembus.py` mencari bagian badan yang tembus pandang. Jalankan setiap kali ada gambar baru; hasil "kulit" di file `_f` harus nol.

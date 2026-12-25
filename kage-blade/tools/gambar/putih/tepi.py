@@ -25,7 +25,8 @@ def bintik(a,mx=12,lt=140,rg=100):
         y0,y1,x0,x1=max(0,y-2),min(a.shape[0],y+h+2),max(0,x-2),min(a.shape[1],x+ww+2);m=l[y0:y1,x0:x1]==i
         if dist[y0:y1,x0:x1][m].min()>2.3:continue
         r=(cv2.dilate(m.astype(np.uint8),K8,iterations=2)>0)&~m&(al[y0:y1,x0:x1]>120)
-        if r.sum()<4 or d[y0:y1,x0:x1][r].mean()<rg:continue
+        # cincin di sekelilingnya harus benar-benar gelap (bukan kain merah muda)
+        if r.sum()<4 or d[y0:y1,x0:x1][r].mean()<rg or np.percentile(rgb[y0:y1,x0:x1].max(2)[r],60)>128:continue
         sub=o[y0:y1,x0:x1];D=d[y0:y1,x0:x1];F=max(D[r].max(),60);A=np.clip((D-12)/(F-12),0,1);c=np.median(sub[...,:3][r&(D>rg)] if (r&(D>rg)).any() else sub[...,:3][r],0)
         sub[...,3][m]=(sub[...,3][m]*A[m]*.8).astype(np.uint8);sub[...,:3][m]=c.astype(np.uint8)
     o[...,:3][o[...,3]==0]=0;return o

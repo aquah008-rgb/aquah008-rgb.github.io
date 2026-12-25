@@ -23,7 +23,7 @@ def garap_g(h,base='/home/claude/bak173/'):
             if 3<=st[i][4]<=40:
                 m=l2==i;r=(cv2.dilate(m.astype(np.uint8),np.ones((5,5)))>0)&~m
                 if (d[r]>120).mean()>.62 and max(st[i][2],st[i][3])<=7:s|=m
-    o=bintik(buang(hapus(a,s,'g') if s.any() else a));return a,(WR[h](o) if h in WR else o)
+    o=bintik(buang(hapus(a,s,'g') if s.any() else a,lv=2,rF=2));return a,(WR[h](o) if h in WR else o)
 if __name__=='__main__':
     from zoom import grid
     L=[]

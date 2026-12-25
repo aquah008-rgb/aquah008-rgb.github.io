@@ -21,4 +21,4 @@ for h in rig.G:_,o=rig.garap_g(h);sv(o,D+f'rig/{h}_g.webp');lap(f'rig/{h}_g.webp
 for h in H11:
     c=berdiri(h);w,hh=Image.open(B+f'shop/{h}.webp').size;s=hh/c.shape[0];o=kartu.tajam(kartu.ubah(c,s,(w-c.shape[1]*s)/2,0,w,hh),.25);sv(o,D+f'shop/{h}.webp',92);lap(f'shop/{h}.webp')
     o,_=kartu.kartu(h);sv(o,D+f'card/{h}.webp',92);lap(f'card/{h}.webp')
-json.dump(META,open('meta173.json','w'));print(tot[0]//1024,'->',tot[1]//1024,'KB');print(META)
+json.dump(META,open('meta173b.json','w'));print(tot[0]//1024,'->',tot[1]//1024,'KB');print(META)

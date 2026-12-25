@@ -35,6 +35,31 @@ F={ # file: [(mode, indeks calon besar, indeks calon kecil)]
 'kuro_f':[('g',[3,4,13],[]),('k',[24,25],[])],
 'kuro_u':[('g',[1,7],[]),('k',[15],[])],
 }
+PJ={'kasumi_f':[],'kage_f':[(336,98,331),(980,90,955)]} # kulit yang tembus pandang dipadatkan; titik = kabut putih yang dibuang
+def pejal(a,kabut):
+    al=a[...,3].astype(np.float32)/255;fl=(a[...,:3]*al[...,None]+255*(1-al[...,None])).round().astype(np.uint8);h=cv2.cvtColor(fl,cv2.COLOR_RGB2HSV_FULL).astype(int);yy=np.mgrid[0:a.shape[0],0:a.shape[1]][0];K=np.ones((3,3),np.uint8);o=a.copy()
+    k=((a[...,3]>=4)&(a[...,3]<=251)&(h[...,0]>=4)&(h[...,0]<=36)&(h[...,1]>=8)&(h[...,2]>(150 if kabut else 185))&(yy<165)).astype(np.uint8);n,l,st,_=cv2.connectedComponentsWithStats(k,connectivity=4);inti=np.zeros(k.shape,bool)
+    for i in range(1,n):
+        m=l==i
+        if cv2.erode(m[max(0,st[i][1]-2):st[i][1]+st[i][3]+2,max(0,st[i][0]-2):st[i][0]+st[i][2]+2].astype(np.uint8),K).sum()>=9:inti|=m
+    # tepi tipis di sekeliling tambalan ikut dipadatkan bila bukan tepi luar badan
+    luar=cv2.dilate((a[...,3]<4).astype(np.uint8),K)>0;t=(cv2.dilate(inti.astype(np.uint8),K,iterations=2)>0)&(a[...,3]>=4)&(a[...,3]<=251)&~luar;m=inti|t
+    if kabut:
+        for x0,y0,x1,y1 in((378,75,424,109),(596,28,645,63),(1152,42,1206,78)):z=np.zeros(m.shape,bool);z[y0:y1,x0:x1]=1;m|=z&(a[...,3]>=4)&(a[...,3]<=251)&~luar
+    o[...,:3][m]=fl[m];o[...,3][m]=255
+    if kabut: # rona kulit wajah Kuroya disamakan dengan pose berdiri
+        n,l,st,_=cv2.connectedComponentsWithStats(cv2.dilate(m.astype(np.uint8),K),connectivity=8)
+        for i in range(1,n):
+            q=(l==i)&m;g=q&(h[...,2]>225)
+            if g.sum()>25:f=np.array([247,218,215.])/np.median(fl[g],0);o[...,:3][q]=np.clip(fl[q]*np.minimum(f,1),0,255).astype(np.uint8)
+    if kabut:
+        w=((o[...,3]>=4)&(o[...,3]<235)&(h[...,1]<16)&(h[...,2]>205)).astype(np.uint8);n,l,st,_=cv2.connectedComponentsWithStats(w,connectivity=8)
+        for x,y,xm in kabut:
+            c=l[y-4:y+5,x-4:x+5];u=np.unique(c[c>0]);
+            for i in u:
+                q=cv2.dilate((l==i).astype(np.uint8),K)>0;b=q&((o[...,3]<200)|(h[...,2]>215)&(h[...,1]<18));o[...,3][b]=0;r=(cv2.dilate(b.astype(np.uint8),np.ones((5,5),np.uint8))>0)&~b;c3=o[...,:3].astype(int);r&=(c3.min(2)>88)&(c3.max(2)-c3.min(2)<60)&~((h[...,0]>=4)&(h[...,0]<=30)&(h[...,1]>24));r[:,:xm]=0;o[...,3][r]=0
+        o[...,:3][o[...,3]==0]=0
+    return o
 def garap(nama,src=None):
     a=np.array(Image.open((src or D)+'spr/'+nama+'.webp').convert('RGBA'));C,lb=cal(a);c2,l2=cand(a);o=a.copy()
     for mode,big,sm in F[nama]:
@@ -42,7 +67,9 @@ def garap(nama,src=None):
         for j in big:s|=lb==C[j][0]
         for j in sm:s|=l2==c2[j][0]
         o=hapus(o,s,mode)
-    return a,bintik(buang(o))
+    o=bintik(buang(o,lv=2,rF=2))
+    if nama in PJ:o=pejal(o,PJ[nama])
+    return a,o
 def atas(a,bg):
     b=Image.new('RGBA',(a.shape[1],a.shape[0]),bg+(255,));b.alpha_composite(Image.fromarray(a));return b.convert('RGB')
 if __name__=='__main__':
