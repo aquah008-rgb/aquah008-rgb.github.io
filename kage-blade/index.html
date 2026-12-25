@@ -240,7 +240,7 @@ h1,h2{font-family:Shojumaru,serif;font-weight:400;margin:0;line-height:1.05}
  <button class="evb" id="hubEv"></button><button class="evb sm" id="hubMs"></button>
  <div class="hubL"><button class="hb" id="bShop"><span>◆</span>Toko</button><button class="hb" id="bNinja"><span>忍</span>Ninja</button><button class="hb" id="bSkin"><span>衣</span>Gaya</button><button class="hb" id="bEvent"><span>季</span>Musim</button></div>
  <div class="hubR"><button class="hb" id="hubDuel"><span>鬼</span>Duel</button><button class="hb" id="hubSurv"><span>∞</span>Bertahan</button><button class="hb big" id="bPlay"><span>物語</span>STORY</button></div>
- <small>v1.67 · Poster & potret karakter buatan pengguna · Latar dari Kage Run</small>
+ <small>v1.68 · Poster & potret karakter buatan pengguna · Latar dari Kage Run</small>
  <div id="ryoTop" style="display:none"></div>
 </div>
 <style>
@@ -357,7 +357,7 @@ body.lt2 .sxPet,body.lt2 #duel .dEmb,body.lt2 .gfSp,body.lt2 .gfRay{display:none
  <div class="sxBody gyBody"><div id="skList" class="items"></div><p class="note" id="gyNote"></p></div>
  <div class="tabs sxTabs" id="gyTabs"><button data-g="skin">Skin</button><button data-g="acc">Aksesoris</button><button data-shop="skin">Toko Skin</button><button class="sxX" data-close="skins" aria-label="Tutup"><span>✕</span></button></div><span id="skHero" hidden></span></div></div>
 <style>
-/* v1.67: layar Musim, absen, level cerita baru */
+/* v1.68: layar Musim, absen, level cerita baru */
 .hb{position:relative}.hb.dot::after{content:'';position:absolute;right:7px;top:7px;width:13px;height:13px;border-radius:50%;background:#ff3a2a;border:2px solid #1a0a0a}
 .evb.sm{top:142px;background:linear-gradient(90deg,rgba(14,12,20,.2),rgba(14,12,20,.8)),linear-gradient(90deg,var(--c,#2a6a7a),#12101a);border-color:rgba(200,230,255,.35)}
 .dlg .in.ms{background:#08070c}
@@ -4171,7 +4171,7 @@ let SQ=null;
 /* rp: baca ulang dari layar pilih level (tanpa arena di belakangnya) */
 function storyStart(i,done,rp){const sl=storyOf(i);if(!sl||G.surv&&!rp){done();return}SQ={l:sl,k:0,done,rp,i};if(!rp)G.mode='story';dlg('story');storyShow()}
 function storyShow(){const e=SQ.l[SQ.k],three=e.length===3,id=three?'':e[0],ms=!HB[id]&&MSH[id],name=three?e[1]:id?HB[id]?HB[id].name:ms?ms.n:id:'',txt=three?e[2]:e[1],bb=!name&&SQ.k===0&&SQ.i%10===0;if(bb)sagaOn();
- $('stImg').style.display=id&&HB[id]||ms?'':'none';if(ms)$('stImg').src=msArt(id);else if(id&&HB[id])$('stImg').src='assets/card/'+id+'.webp';$('stName').textContent=bb?'BAB '+(SQ.i/10+1)+' · '+BABN[SQ.i/10].toUpperCase():name||'';$('stName').style.display=name||bb?'':'none';$('stTxt').textContent=txt;$('stTxt').classList.toggle('narr',!name)}
+ $('stImg').style.display=id&&HB[id]||ms?'':'none';if(ms)$('stImg').src=msPic(MSH[id]);else if(id&&HB[id])$('stImg').src='assets/card/'+id+'.webp';$('stName').textContent=bb?'BAB '+(SQ.i/10+1)+' · '+BABN[SQ.i/10].toUpperCase():name||'';$('stName').style.display=name||bb?'':'none';$('stTxt').textContent=txt;$('stTxt').classList.toggle('narr',!name)}
 function storyNext(skip){if(!SQ)return;SQ.k++;if(skip||SQ.k>=SQ.l.length){const d=SQ.done,rp=SQ.rp;SQ=null;dlg('story',false);if(!rp)G.mode='play';d()}else storyShow()}
 /* hidup lagi */
 function reviveAsk(){G.mode='revive';musOn=false;$('rvK').textContent='Kristal kamu: '+fmtKris();const ok=KRIS()>=10;$('rvGo').disabled=!ok;$('rvBuy').style.display=ok?'none':'';dlg('revive')}
@@ -5081,7 +5081,7 @@ ren: Sebelum punya kekuatan ini, kita sudah punya satu sama lain.
 Mikaboshi> Setelah aku, akan ada malam yang lain.
 ren: Dan setelah itu, pagi yang lain.
 =Dua pedang patah bersamaan. Matahari terbit. Di Desa Iga, papan nama dojo dipasang lagi: "Guru: Ren." Nao mengetuk pintu. "Kelasnya sudah mulai?" Di halaman belakang, seorang anak menemukan sepotong besi hitam yang hangat...`;
-/* ---------- v1.67: cerita 5 tahun (300 level), musim 3 bulanan, toko ramah pemain gratis ---------- */
+/* ---------- v1.68: cerita 5 tahun (300 level), musim 3 bulanan, toko ramah pemain gratis ---------- */
 /* CARA MENAMBAH HERO MUSIM: pasang gambarnya seperti hero lain (HEROES, SPF, SPRUN, SPU, RIG, SKINS, kartu, poster), beri HB[id].mus=nomor musim
    dan isi MUS[nomor-1].s dengan kunci skin-nya. Tombol beli Rp5.000, tukar Pecahan, dan hadiah Tiket Musim langsung aktif sendiri. */
 const BUKU=[{n:'Gerhana Merah',a:1,b:5},{n:'Musim Siluman',a:6,b:10},{n:'Negeri Cermin',a:11,b:14},{n:'Lautan Arwah',a:15,b:18},{n:'Perang Sepuluh Klan',a:19,b:22},{n:'Menara Waktu',a:23,b:26},{n:'Gerhana Terakhir',a:27,b:30}];
@@ -5192,7 +5192,9 @@ function msArt(id,big){const m=MSH[id],key=id+(big?'b':'');if(MSA[key])return MS
  const s=big?1.55:.95,cx=w*.5,by=h+(big?10:34);g.save();g.translate(cx,by);g.scale(s,s);g.fillStyle='#0b0910';g.beginPath();g.moveTo(-104,0);g.quadraticCurveTo(-98,-92,-44,-112);g.quadraticCurveTo(-26,-120,-24,-134);g.quadraticCurveTo(-46,-160,-36,-192);g.quadraticCurveTo(-18,-222,4,-220);g.quadraticCurveTo(40,-216,40,-178);g.quadraticCurveTo(40,-150,24,-134);g.quadraticCurveTo(26,-120,46,-112);g.quadraticCurveTo(98,-92,104,0);g.closePath();g.fill();
  g.beginPath();g.moveTo(-34,-126);g.quadraticCurveTo(-90,-132,-132,-96);g.quadraticCurveTo(-98,-106,-60,-98);g.quadraticCurveTo(-100,-84,-126,-54);g.quadraticCurveTo(-78,-86,-30,-104);g.closePath();g.fill();g.strokeStyle=m.c;g.lineWidth=2.5;g.globalAlpha=.9;g.beginPath();g.moveTo(-104,0);g.quadraticCurveTo(-98,-92,-44,-112);g.stroke();g.fillStyle='#fff';g.globalAlpha=1;g.beginPath();g.ellipse(-10,-172,8,2.8,.12,0,7);g.ellipse(18,-172,8,2.8,-.12,0,7);g.fill();g.restore();
  try{return MSA[key]=c.toDataURL('image/webp',.86)}catch(_){return MSA[key]=c.toDataURL()}}
-const msPic=(m,big)=>msReady(m)?(big?heroArt(m.s&&SKINS[m.s]&&SKINS[m.s].spr||m.id):'assets/card/'+m.id+'.webp'):msArt(m.id,big);
+/* hero musim yang posternya sudah ada walau lembar geraknya belum: wajahnya tampil, tapi belum dijual */
+const MSP={kagami:1};
+const msPic=(m,big)=>msReady(m)||MSP[m.id]?(big?heroArt(msReady(m)&&m.s&&SKINS[m.s]&&SKINS[m.s].spr||m.id):'assets/card/'+m.id+'.webp'):msArt(m.id,big);
 /* ---- layar Musim ---- */
 const msRel=m=>msReady(m)&&m.no<=msNow();
 let msV=0;
@@ -5204,7 +5206,7 @@ function musimScr(n){const old=$('musim').classList.contains('on')?$('msTr').scr
  $('msTr').innerHTML=`<div class="mLb"><span>GRATIS</span><b>♦</b><span>PREMIUM</span></div><div class="mC mH${T.pr?' o':''}"><span class="mF">Untuk semua pemain</span><b>0</b><span class="mP${T.pr?' g':' k'}">Hero ${m.n} + skin ${m.sk}</span></div>`+h;$('msTr').scrollLeft=old>=0&&same?old:L>1?110+92*(L-2):0;
  $('msB').innerHTML=`${act&&tmRdy(msV)?'<button class="gbtn green" data-mscl="1">AMBIL HADIAH</button>':''}${act?T.pr?'<button class="gbtn" disabled>TIKET MUSIM AKTIF</button>':`<button class="gbtn" data-buy="tm_${msV}" ${rd?'':'disabled'}>${rd?'TIKET MUSIM · Rp15.000':'TIKET SEGERA DIBUKA'}</button>`:`<button class="gbtn" data-msopen="0">KE MUSIM SEKARANG</button>`}<button class="ghost" data-msab="1">Absen${absRdy()?' ●':''}</button><button class="ghost" data-msev="1">Event</button><button class="ghost ar" data-msn="${msV-1}" ${msV<=1?'disabled':''} aria-label="Musim sebelumnya">◀</button><button class="ghost ar" data-msn="${msV+1}" ${msV>=Math.min(20,msNow()+3)?'disabled':''} aria-label="Musim berikutnya">▶</button>`}
 /* hero musim yang gambarnya belum terpasang tetap tampil sebagai siluet di toko */
-const msTiles=()=>{const n=msNow();return MUS.filter(m=>!msReady(m)&&(m.no===n||m.no===n+1)).map(m=>`<button class="swT" data-msopen="${m.no}" style="--c:${m.c}"><img src="${msArt(m.id)}" alt=""><em class="swR g">MUSIM ${m.no}</em><b>${m.n}</b><span class="swP soon">SEGERA</span></button>`).join('')};
+const msTiles=()=>{const n=msNow();return MUS.filter(m=>!msReady(m)&&(m.no===n||m.no===n+1)).map(m=>`<button class="swT" data-msopen="${m.no}" style="--c:${m.c}"><img src="${msPic(m)}" alt=""><em class="swR g">MUSIM ${m.no}</em><b>${m.n}</b><span class="swP soon">SEGERA</span></button>`).join('')};
 const f2pBar=()=>`<div class="f2p"><span>Tanpa iklan · tanpa gacha · semua level gratis</span><span>✦ ${num(Math.min(PJ(),PJN))}/${PJN} menuju hero musim gratis</span><button class="gold" data-msab="1">${absRdy()?'Ambil absen hari ini':'Absen harian'}</button></div>`;
 function msCards(){const n=msNow(),m=MUS[n-1],rd=msRel(m),T=TM(n),own=save.own[m.id],full=own&&(!m.s||ownS(m.s)),lf=n<20?hariL(sDate(n+1)):hariL(new Date(2032,0,1));
  return sxCard({wide:1,c:m.c,artH:`<img class="tkA" src="${msPic(m,1)}" alt="">`,rib:'MUSIM '+n,ribG:1,tag:T.pr?'AKTIF · TINGKAT '+tmLv(T)+'/30':'SISA '+lf+' HARI',tagOwn:T.pr,name:'Tiket Musim',sub:`Langsung dapat <span class="hl">hero ${m.n} + skin</span><br>30 tingkat hadiah: Ryo, Kristal, bingkai, gelar, aksesori<br>Jalur gratisnya untuk semua pemain`,price:'Rp15.000',btns:`<button class="gbtn" data-msopen="${n}">${T.pr?'BUKA MUSIM':'LIHAT HADIAH'}</button>`})+
@@ -7955,5 +7957,5 @@ window.__gallery=(id,en)=>{G.mode='gallery';showScr(null);ctx.setTransform(DPR,0
 window.__K=K;window.__update=update;try{sprLoad()}catch(e){}try{const g=localStorage.getItem('kb_gfx2');if(g)window.__gfx=g}catch(e){}if(window.__gfx==='3d')try{K3.load('assets/3d/')}catch(e){}window.__K3=K3;window.__SPR=()=>SPROK;window.__old=drawFigOld;window.__X={render,G,P,HEROES,heroFig,enemyFig,enemyDef,drawFig,get ctx(){return ctx},W,H,GY,get DPR(){return DPR}};window.__PR=PR;window.__spawn=spawnEnemy;window.__G=G;window.__start=startStage;window.__IN=IN;window.__pl=()=>pl;window.__EN=EN;window.__save=()=>save;window.__pop=stagePop;window.__sts=stagesScr;window.__hs=heroesScr;try{const b=$('boot');b&&b.remove()}catch(_){}
 }
 </script>
-<script>if("serviceWorker"in navigator)addEventListener("load",()=>setTimeout(()=>{const S=navigator.serviceWorker,VN=167;S.register("sw.js",{updateViaCache:"none"}).then(r=>{const w=x=>{if(!x)return;const f=()=>{if(x.state==="installed"&&S.controller)x.postMessage({lewat:VN})};f();x.addEventListener("statechange",f)};w(r.waiting);w(r.installing);r.addEventListener("updatefound",()=>w(r.installing));let n=0;const t=setInterval(()=>{const c=S.controller,g=window.__X&&window.__X.G;if(!c||g&&g.mode==="play")return;if(++n>4){clearInterval(t);c.postMessage({rapi:performance.getEntriesByType("resource").map(e=>e.name).filter(u=>u.includes("/assets/"))})}},3000)}).catch(()=>{})},2500))</script>
+<script>if("serviceWorker"in navigator)addEventListener("load",()=>setTimeout(()=>{const S=navigator.serviceWorker,VN=168;S.register("sw.js",{updateViaCache:"none"}).then(r=>{const w=x=>{if(!x)return;const f=()=>{if(x.state==="installed"&&S.controller)x.postMessage({lewat:VN})};f();x.addEventListener("statechange",f)};w(r.waiting);w(r.installing);r.addEventListener("updatefound",()=>w(r.installing));let n=0;const t=setInterval(()=>{const c=S.controller,g=window.__X&&window.__X.G;if(!c||g&&g.mode==="play")return;if(++n>4){clearInterval(t);c.postMessage({rapi:performance.getEntriesByType("resource").map(e=>e.name).filter(u=>u.includes("/assets/"))})}},3000)}).catch(()=>{})},2500))</script>
 </body></html>
