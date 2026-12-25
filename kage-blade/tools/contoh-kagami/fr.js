@@ -1,0 +1,3 @@
+// node fr.js <index.html> -> JSON {nama:[awal,akhir]} semua deklarasi fungsi (posisi dalam berkas html)
+const acorn=require('/opt/npm-tools/node_modules/acorn'),fs=require('fs');const h=fs.readFileSync(process.argv[2],'utf8');const m=h.match(/<script>\n([\s\S]*?)<\/script>/);const off=m.index+'<script>\n'.length,src=m[1];const ast=acorn.parse(src,{ecmaVersion:2023,sourceType:'script'});const out={};
+const walk=(n,d)=>{for(const b of n){if(b.type==='FunctionDeclaration'){(out[b.id.name]=out[b.id.name]||[]).push([b.start+off,b.end+off])}else if(b.type==='BlockStatement')walk(b.body,d+1)}};walk(ast.body,0);process.stdout.write(JSON.stringify(out));

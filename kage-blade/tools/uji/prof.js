@@ -1,0 +1,8 @@
+/* pengukur beban gambar per bingkai */
+(()=>{const P=CanvasRenderingContext2D.prototype,main=()=>document.getElementById('cv');window.__rp={on:0,c:{}};const C=()=>__rp.c;const inc=(k,v)=>{const c=__rp.c;c[k]=(c[k]||0)+(v==null?1:v)};
+ const isM=x=>x.canvas===main();
+ const area=(x,w,h)=>{const m=x.getTransform();const sx=Math.hypot(m.a,m.b),sy=Math.hypot(m.c,m.d);return Math.abs(w*h*sx*sy)};
+ const di=P.drawImage;P.drawImage=function(...a){if(__rp.on){let w,h;const i=a[0];if(a.length===3){w=i.naturalWidth||i.width;h=i.naturalHeight||i.height}else if(a.length===5){w=a[3];h=a[4]}else{w=a[7];h=a[8]}const A=Math.min(area(this,w,h),4e6);inc(isM(this)?'img':'imgOff');inc(isM(this)?'imgPx':'imgOffPx',A);if(this.shadowBlur>0&&this.shadowColor!=='rgba(0, 0, 0, 0)'){inc('blur');inc('blurPx',A*(1+this.shadowBlur/20))}if(this.globalCompositeOperation==='lighter')inc('addPx',A);if(this.filter&&this.filter!=='none')inc('filter')}return di.apply(this,a)};
+ for(const k of['fill','stroke','fillText','strokeText','fillRect','strokeRect']){const o=P[k];P[k]=function(...a){if(__rp.on){inc(isM(this)?k:'off_'+k);if(k==='fillRect'){const A=Math.min(area(this,a[2],a[3]),4e6);inc('rectPx',A);if(typeof this.fillStyle!=='string')inc('gradPx',A)}if(this.shadowBlur>0&&this.shadowColor!=='rgba(0, 0, 0, 0)')inc('blur')}return o.apply(this,a)}}
+ for(const k of['createRadialGradient','createLinearGradient','createPattern','save','clip','getImageData']){const o=P[k];P[k]=function(...a){if(__rp.on)inc(k==='save'?'save':k==='clip'?'clip':'grad');return o.apply(this,a)}}
+ window.__frame=dt=>{__rp.c={};__rp.on=1;const t=performance.now();__X.render(dt||1/60);const ms=performance.now()-t;__rp.on=0;const c=__rp.c;c.ms=ms;return c}})();
