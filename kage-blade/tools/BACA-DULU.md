@@ -12,3 +12,10 @@ dan isi folder `kage-blade` (index.html + assets) ke `/home/claude/kageblade`.
    Skin yang terpasang membuka penjualan hero + skin dan Tiket Musim secara otomatis (`msJual`).
 5. Uji: `uji/mk.sh`, lalu `musim.py`, `logic.py`, `shop.py`, `touch.py`, `ui.py`, `skinmain.py <hero> <skin>`, `lari.py`, `kg.py`.
 6. Rilis: naikkan versi di index.html, jalankan `python3 kage-blade/tools/mksw.py <versi>`, cek `node --check kage-blade/sw.js`, uji `uji/swnaik.py`.
+
+## Gambar kecil dan sisa latar putih (sejak v1.73)
+
+- `gambar/putih/kartu.py` membuat gambar kecil 220x175 dari pose berdiri (pose 0 lembar tarung), jadi toko, pilih ninja, cerita, dan bar nyawa selalu sama dengan ninja di pertarungan. Setiap hero baru wajib dibuatkan dengan cara yang sama.
+- Titik wajah gambar kecil dicatat di `FCZ`, titik wajah gambar besar toko di `AFX` (keduanya di index.html). Hero atau skin baru harus ditambahkan ke dua daftar itu.
+- `gambar/putih/bersih.py` (fungsi `hapus`) membuang latar putih yang terkurung di sela lengan dan kaki; `tepi.py` (`buang`, `bintik`) membuang pinggiran putih tipis. Pilih bagian putih lewat `lihat.py`, karena baju putih tidak boleh ikut terhapus.
+- Potongan layar jurus pamungkas memakai gambar besar toko (`assets/shop/<id>.webp`), bukan potongan poster.
