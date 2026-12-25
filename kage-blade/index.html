@@ -240,7 +240,7 @@ h1,h2{font-family:Shojumaru,serif;font-weight:400;margin:0;line-height:1.05}
  <button class="evb" id="hubEv"></button><button class="evb sm" id="hubMs"></button>
  <div class="hubL"><button class="hb" id="bShop"><span>◆</span>Toko</button><button class="hb" id="bNinja"><span>忍</span>Ninja</button><button class="hb" id="bSkin"><span>衣</span>Gaya</button><button class="hb" id="bEvent"><span>季</span>Musim</button></div>
  <div class="hubR"><button class="hb" id="hubDuel"><span>鬼</span>Duel</button><button class="hb" id="hubSurv"><span>∞</span>Bertahan</button><button class="hb big" id="bPlay"><span>物語</span>STORY</button></div>
- <small>v1.71 · Poster & potret karakter buatan pengguna · Latar dari Kage Run</small>
+ <small>v1.72 · Poster & potret karakter buatan pengguna · Latar dari Kage Run</small>
  <div id="ryoTop" style="display:none"></div>
 </div>
 <style>
@@ -358,7 +358,7 @@ body.lt2 .sxPet,body.lt2 #duel .dEmb,body.lt2 .gfSp,body.lt2 .gfRay{display:none
  <div class="sxBody gyBody"><div id="skList" class="items"></div><p class="note" id="gyNote"></p></div>
  <div class="tabs sxTabs" id="gyTabs"><button data-g="skin">Skin</button><button data-g="acc">Aksesoris</button><button data-shop="skin">Toko Skin</button><button class="sxX" data-close="skins" aria-label="Tutup"><span>✕</span></button></div><span id="skHero" hidden></span></div></div>
 <style>
-/* v1.71: layar Musim, absen, level cerita baru */
+/* v1.72: layar Musim, absen, level cerita baru */
 .hb{position:relative}.hb.dot::after{content:'';position:absolute;right:7px;top:7px;width:13px;height:13px;border-radius:50%;background:#ff3a2a;border:2px solid #1a0a0a}
 .evb.sm{top:142px;background:linear-gradient(90deg,rgba(14,12,20,.2),rgba(14,12,20,.8)),linear-gradient(90deg,var(--c,#2a6a7a),#12101a);border-color:rgba(200,230,255,.35)}
 .dlg .in.ms{background:#08070c}
@@ -5202,7 +5202,7 @@ ren: Sebelum punya kekuatan ini, kita sudah punya satu sama lain.
 Mikaboshi> Setelah aku, akan ada malam yang lain.
 ren: Dan setelah itu, pagi yang lain.
 =Dua pedang patah bersamaan. Matahari terbit. Di Desa Iga, papan nama dojo dipasang lagi: "Guru: Ren." Nao mengetuk pintu. "Kelasnya sudah mulai?" Di halaman belakang, seorang anak menemukan sepotong besi hitam yang hangat...`;
-/* ---------- v1.71: cerita 5 tahun (300 level), musim 3 bulanan, toko ramah pemain gratis ---------- */
+/* ---------- v1.72: cerita 5 tahun (300 level), musim 3 bulanan, toko ramah pemain gratis ---------- */
 /* CARA MENAMBAH HERO MUSIM: pasang gambarnya seperti hero lain (HEROES, SPF, SPRUN, SPU, RIG, SKINS, kartu, poster), beri HB[id].mus=nomor musim
    dan isi MUS[nomor-1].s dengan kunci skin-nya. Tombol beli Rp5.000, tukar Pecahan, dan hadiah Tiket Musim langsung aktif sendiri. */
 const BUKU=[{n:'Gerhana Merah',a:1,b:5},{n:'Musim Siluman',a:6,b:10},{n:'Negeri Cermin',a:11,b:14},{n:'Lautan Arwah',a:15,b:18},{n:'Perang Sepuluh Klan',a:19,b:22},{n:'Menara Waktu',a:23,b:26},{n:'Gerhana Terakhir',a:27,b:30}];
@@ -7604,8 +7604,8 @@ const dFrm=(B,i)=>{if(i>=20){if(B.sw&&ok(B.sw))return[B.sw,B.sf[i-20],B.sk];retu
 const dfrDraw=(i,x,y,f,sc,al,dk)=>{const[I,F,fk]=dFrm(dB(),i);sc*=fk;if(!ok(I))return;ctx.save();ctx.translate(x,y);ctx.scale(f*sc,sc);if(al!=null)ctx.globalAlpha*=al;ctx.drawImage(I,F[0],0,F[1],F[2],-F[3],-F[4],F[1],F[2]);if(dk){if(dk<0){ctx.globalCompositeOperation='lighter';ctx.globalAlpha*=-dk;ctx.drawImage(I,F[0],0,F[1],F[2],-F[3],-F[4],F[1],F[2])}else{ctx.globalAlpha*=dk;ctx.drawImage(silCut(I,F[0],0,F[1],F[2],'#06060c',0),-F[3],-F[4])}}ctx.restore()};
 
 /* penyeimbang ninja, HANYA duel tingkat Neraka: u pamungkas, a serangan lain, d kerusakan diterima, h pemulihan, c isi tenaga dari pukulan pamungkas, x penyesuaian bos tertentu (di atas 1 = lebih mudah) */
-const NRK={taro:{u:1.65,a:1.08,d:.94,x:{orochi:1.16,mukuro:1.08}},yuki:{u:2.2,a:1.07,d:.95,x:{orochi:1.45,mukuro:1.06}},hana:{c:0,h:.45,d:1.05,x:{orochi:1.06}},kage:{c:0,u:.45,x:{orochi:.9,mukuro:1.04}},hayate:{c:0,u:.78,x:{orochi:.72,shogun:.82,mukuro:1.06}}};
-const NRT={taro:'Murka Golem menembus pertahanan bos, kerusakannya lebih besar.',yuki:'Murka Kutub Utara menembus pertahanan bos, kerusakannya lebih besar.',hana:'pemulihan Hana berkurang. Tombol ULT terisi dari serangan biasa dan jurus saja.',kage:'bos lebih tahan terhadap Malam Tanpa Bulan. Tombol ULT terisi dari serangan biasa dan jurus saja.',hayate:'bos lebih tahan terhadap Tebasan Seribu Bayangan. Tombol ULT terisi dari serangan biasa dan jurus saja.'};
+const NRK={taro:{u:1.65,a:1.08,d:.94,x:{orochi:1.16,mukuro:1.08}},yuki:{u:2.2,a:1.07,d:.95,x:{orochi:1.45,mukuro:1.06}},hana:{c:0,h:.45,d:1.05,x:{orochi:1.06}},kage:{c:0,u:.45,x:{orochi:.9,mukuro:1.04}},hayate:{c:0,u:.78,x:{orochi:.72,shogun:.82,mukuro:1.06}},kohaku:{c:0,u:.6,a:.7,d:1.32,x:{kurozane:.78,hanzaki:.9,shogun:.68,orochi:.56,kuroma:.84,jenderal:.88,mukuro:1.08,tsuchi:1.04,tengu:.96}},kasumi:{c:0,u:.5,d:1.12}};
+const NRT={taro:'Murka Golem menembus pertahanan bos, kerusakannya lebih besar.',yuki:'Murka Kutub Utara menembus pertahanan bos, kerusakannya lebih besar.',hana:'pemulihan Hana berkurang. Tombol ULT terisi dari serangan biasa dan jurus saja.',kage:'bos lebih tahan terhadap Malam Tanpa Bulan. Tombol ULT terisi dari serangan biasa dan jurus saja.',hayate:'bos lebih tahan terhadap Tebasan Seribu Bayangan. Tombol ULT terisi dari serangan biasa dan jurus saja.',kohaku:'bos lebih tahan terhadap serangan Kohaku dan memukul lebih keras. Tombol ULT terisi dari serangan biasa dan jurus saja.',kasumi:'bos lebih tahan terhadap Mimpi Kupu-kupu Merah dan memukul sedikit lebih keras. Tombol ULT terisi dari serangan biasa dan jurus saja.'};
 const nrk=()=>{const D=G.duel;return D&&D.T.hell&&!D.story&&pl&&pl.h&&NRK[pl.h.id]||null},nrX=q=>q&&q.x&&q.x[G.duel.bid]||1;
 const nrH=()=>{const q=nrk();return q&&q.h||1},nrC=()=>{const q=nrk();return q&&q.c!=null?q.c:1};
 function startDuel(ti,bid,prac){const T=DTIER[ti];bid=bid||dBoss().id;if(!T||(!prac&&!duelOpen(ti)))return;if(bid==='tengu')tLoad();else if(bid==='mukuro')mLoad();else if(bid==='kurozane')kLoad();else if(bid==='hanzaki')hzLoad();else if(bid==='tsuchi')spLoad();else if(bid==='shogun')sgLoad();else if(bid==='orochi')orLoad();else if(bid==='kuroma')kmLoad();else if(bid==='jenderal')jdLoad();else oLoad();if((bid==='oni'||bid==='mukuro'||bid==='hanzaki')&&!pmHas(bid))rbImg(bid);const B=dUse(bid);mReset();kReset();hzReset();spReset();sgReset();orReset();kmReset();jdReset();['duel','shop','spop','story'].forEach(d=>{try{dlg(d,false)}catch(_){}});
@@ -8085,5 +8085,5 @@ window.__gallery=(id,en)=>{G.mode='gallery';showScr(null);ctx.setTransform(DPR,0
 window.__K=K;window.__update=update;try{sprLoad()}catch(e){}try{const g=localStorage.getItem('kb_gfx2');if(g)window.__gfx=g}catch(e){}if(window.__gfx==='3d')try{K3.load('assets/3d/')}catch(e){}window.__K3=K3;window.__SPR=()=>SPROK;window.__old=drawFigOld;window.__X={render,G,P,HEROES,heroFig,enemyFig,enemyDef,drawFig,get ctx(){return ctx},W,H,GY,get DPR(){return DPR}};window.__PR=PR;window.__spawn=spawnEnemy;window.__G=G;window.__start=startStage;window.__IN=IN;window.__pl=()=>pl;window.__EN=EN;window.__save=()=>save;window.__pop=stagePop;window.__sts=stagesScr;window.__hs=heroesScr;try{const b=$('boot');b&&b.remove()}catch(_){}
 }
 </script>
-<script>if("serviceWorker"in navigator)addEventListener("load",()=>setTimeout(()=>{const S=navigator.serviceWorker,VN=171;S.register("sw.js",{updateViaCache:"none"}).then(r=>{const w=x=>{if(!x)return;const f=()=>{if(x.state==="installed"&&S.controller)x.postMessage({lewat:VN})};f();x.addEventListener("statechange",f)};w(r.waiting);w(r.installing);r.addEventListener("updatefound",()=>w(r.installing));let n=0;const t=setInterval(()=>{const c=S.controller,g=window.__X&&window.__X.G;if(!c||g&&g.mode==="play")return;if(++n>4){clearInterval(t);c.postMessage({rapi:performance.getEntriesByType("resource").map(e=>e.name).filter(u=>u.includes("/assets/"))})}},3000)}).catch(()=>{})},2500))</script>
+<script>if("serviceWorker"in navigator)addEventListener("load",()=>setTimeout(()=>{const S=navigator.serviceWorker,VN=172;S.register("sw.js",{updateViaCache:"none"}).then(r=>{const w=x=>{if(!x)return;const f=()=>{if(x.state==="installed"&&S.controller)x.postMessage({lewat:VN})};f();x.addEventListener("statechange",f)};w(r.waiting);w(r.installing);r.addEventListener("updatefound",()=>w(r.installing));let n=0;const t=setInterval(()=>{const c=S.controller,g=window.__X&&window.__X.G;if(!c||g&&g.mode==="play")return;if(++n>4){clearInterval(t);c.postMessage({rapi:performance.getEntriesByType("resource").map(e=>e.name).filter(u=>u.includes("/assets/"))})}},3000)}).catch(()=>{})},2500))</script>
 </body></html>
