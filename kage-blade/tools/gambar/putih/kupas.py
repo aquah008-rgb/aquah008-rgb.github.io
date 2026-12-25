@@ -2,17 +2,18 @@
 import cv2,numpy as np,json
 from PIL import Image
 from lembar import src
-RAW={'ariask':'aria2','hanask':'hana3','kohsk':'koh3'};PAS=json.load(open('/home/claude/putih/r4.json'));K3=np.ones((3,3),np.uint8);K4=np.array([[0,1,0],[1,1,1],[0,1,0]],np.uint8)
+RAW={'ariask':'aria2','hanask':'hana3','kohsk':'koh3'};LB={**RAW,'yukisk':'yuki3'};PAS=json.load(open('/home/claude/putih/r4.json'));K3=np.ones((3,3),np.uint8);K4=np.array([[0,1,0],[1,1,1],[0,1,0]],np.uint8)
 PD={ # pedang: pangkal, ujung, jari-jari cahaya, per pose (koordinat lembar mentah)
 'ariask':[[(345,625,380,530,34),(300,705,190,780,20),(375,755,470,777,26)],[(515,510,407,595,40),(690,495,785,548,36)],[(1205,650,1342,588,40)],[(1205,815,1140,895,34),(1480,950,1336,1023,38)],[(1600,655,1478,638,32),(1852,650,1815,600,26)],[(2145,775,2243,852,34)],[(2460,810,2565,843,32)]],
 'hanask':[[(125,710,35,760,50),(325,755,422,800,50)],[(480,475,403,548,50),(650,425,742,397,50)],[(880,765,772,785,50),(1255,660,1352,607,50)],[(1435,900,1532,932,48),(1425,1000,1340,1060,30)],[(1505,645,1468,558,50),(1830,685,1913,752,50)],[(1955,780,1863,832,50),(2205,690,2183,778,44)],[(2295,770,2230,710,46)]],
 'kohsk':[[(135,725,55,780,48),(330,760,415,803,48)],[(460,500,383,547,48),(645,460,727,415,48)],[(885,780,778,818,48),(1225,670,1322,625,48)],[(1430,875,1508,927,46),(1475,1010,1550,1073,48)],[(1510,650,1420,688,48),(1825,700,1886,762,46)],[(1945,795,1866,855,48),(2200,640,2237,568,48)],[(2285,770,2210,733,48)]]}
-GLOW={'ariask':(118,165,60),'hanask':(228,255,70),'kohsk':(6,40,90)} # rentang warna cahaya (hue), saturasi minimum
-PROF={'ariask':[255,166,86,46,34,22,12,7,4,0],'hanask':[255,145,98,87,74,55,36,20,8,0],'kohsk':[255,143,92,72,52,30,13,6,3,0]}
-KOTOR={'ariask':[(1250,640,1302,674)],'hanask':[],'kohsk':[]} # gumpal gelap sisa latar
-GELAP={'ariask':[(1468,910)],'hanask':[],'kohsk':[(1691,860)]} # bayangan yang memang gelap, bukan lubang
+PD['yukisk']=[[(360,647,440,733,46),(211,731,96,808,46)],[(507,447,404,533,46),(649,424,763,388,46)],[(896,753,780,800,46),(1220,653,1340,603,46)],[(1460,800,1407,740,40),(1416,973,1293,1071,46)],[(1533,627,1563,543,42),(1829,627,1927,691,46)],[(1913,733,1847,791,44),(2127,747,2217,824,46)],[(2313,800,2427,880,42)]]
+GLOW={'ariask':(118,165,60),'hanask':(228,255,70),'kohsk':(6,40,90),'yukisk':(120,168,60)} # rentang warna cahaya (hue), saturasi minimum
+PROF={'ariask':[255,166,86,46,34,22,12,7,4,0],'hanask':[255,145,98,87,74,55,36,20,8,0],'kohsk':[255,143,92,72,52,30,13,6,3,0],'yukisk':[255,142,82,68,57,42,26,14,7,0]}
+KOTOR={'ariask':[(1250,640,1302,674)],'hanask':[],'kohsk':[],'yukisk':[]} # gumpal gelap sisa latar
+GELAP={'ariask':[(1468,910)],'hanask':[],'kohsk':[(1691,860)],'yukisk':[]} # bayangan yang memang gelap, bukan lubang
 AMB={'ariask':118,'hanask':150,'kohsk':138}
-INTI={'ariask':[(200,700),(600,700),(980,720),(1370,850),(1720,680),(2090,760),(2350,700)],'hanask':[(200,720),(600,720),(985,720),(1340,900),(1720,700),(2040,720),(2410,720)],'kohsk':[(230,720),(590,740),(990,740),(1370,840),(1700,700),(2050,740),(2410,740)]}
+INTI={'yukisk':[(233,693),(613,640),(980,707),(1333,867),(1720,627),(2060,653),(2393,640)],'ariask':[(200,700),(600,700),(980,720),(1370,850),(1720,680),(2090,760),(2350,700)],'hanask':[(200,720),(600,720),(985,720),(1340,900),(1720,700),(2040,720),(2410,720)],'kohsk':[(230,720),(590,740),(990,740),(1370,840),(1700,700),(2050,740),(2410,740)]}
 def seg(sh,p,q):
     yy,xx=np.mgrid[0:sh[0],0:sh[1]].astype(np.float32);d=np.float32([q[0]-p[0],q[1]-p[1]]);t=np.clip(((xx-p[0])*d[0]+(yy-p[1])*d[1])/(d**2).sum(),0,1);return np.hypot(xx-p[0]-t*d[0],yy-p[1]-t*d[1])
 def pol(sh,P):m=np.zeros(sh,np.uint8);cv2.fillPoly(m,[np.int32(np.round(np.array(P)*8))],1,shift=3);return m>0
@@ -22,7 +23,7 @@ def banjir(benih,boleh):
 class Lembar:
     def __init__(s,n,T=17,berkas='fight',pd=None,gelap_=(),kotor=()):
         run=berkas!='fight';pd=pd if run else PD[n];gelap_=gelap_ if run else GELAP[n];kotor=kotor if run else KOTOR[n]
-        s.n=n;im=cv2.cvtColor(cv2.imread('/home/claude/sheets/'+RAW[n]+'/'+berkas+'.jpg'),cv2.COLOR_BGR2RGB);s.im=im;sh=im.shape[:2];s.sh=sh;mx=im.max(2).astype(np.float32);sm=cv2.GaussianBlur(mx,(0,0),.9);h=cv2.cvtColor(cv2.GaussianBlur(im,(0,0),1.1),cv2.COLOR_RGB2HSV_FULL).astype(np.int32);s.mx,s.sm=mx,sm
+        s.n=n;im=cv2.cvtColor(cv2.imread('/home/claude/sheets/'+LB[n]+'/'+berkas+'.jpg'),cv2.COLOR_BGR2RGB);s.im=im;sh=im.shape[:2];s.sh=sh;mx=im.max(2).astype(np.float32);sm=cv2.GaussianBlur(mx,(0,0),.9);h=cv2.cvtColor(cv2.GaussianBlur(im,(0,0),1.1),cv2.COLOR_RGB2HSV_FULL).astype(np.int32);s.mx,s.sm=mx,sm
         gelap=sm<T;k,l,st,_=cv2.connectedComponentsWithStats(gelap.astype(np.uint8),connectivity=4);tepi=set(np.unique(np.concatenate([l[0],l[-1],l[:,0],l[:,-1]])))-{0};bg=np.isin(l,list(tepi))
         # lubang: gumpal hitam pekat di sela badan
         for i in range(1,k):

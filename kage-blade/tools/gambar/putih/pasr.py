@@ -1,9 +1,10 @@
 # cocokkan badan atas rig lari dengan lembar mentah lari
-import cv2,numpy as np,json
+import cv2,numpy as np,json,sys
 from PIL import Image
-RAW={'ariask':'aria2','hanask':'hana3','kohsk':'koh3'}
-REG={'ariask':(125,15,245,190),'hanask':(95,20,215,190),'kohsk':(95,25,215,185)}  # daerah dada-kepala di rig
-R={}
+RAW={'ariask':'aria2','hanask':'hana3','kohsk':'koh3','yukisk':'yuki3'}
+if len(sys.argv)>1:RAW={k:RAW[k] for k in sys.argv[1:]}
+REG={'ariask':(125,15,245,190),'hanask':(95,20,215,190),'kohsk':(95,25,215,185),'yukisk':(105,25,215,180)}  # daerah dada-kepala di rig
+R=json.load(open('/home/claude/putih/r4r.json'))
 for n in RAW:
     raw=cv2.cvtColor(cv2.imread(f'/home/claude/sheets/{RAW[n]}/run.jpg'),cv2.COLOR_BGR2GRAY).astype(np.float32);g=np.array(Image.open(f'/home/claude/bak174/rig/{n}_g.webp').convert('RGBA'));x0,y0,x1,y1=REG[n];t=g[y0:y1,x0:x1];a=(t[...,3]>250);tg=cv2.cvtColor(t[...,:3],cv2.COLOR_RGB2GRAY).astype(np.float32);tg[~a]=0;m=cv2.erode(a.astype(np.uint8),np.ones((3,3),np.uint8)).astype(np.float32);best=None
     for sc in np.arange(.34,.44,.0025):

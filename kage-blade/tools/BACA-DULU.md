@@ -28,3 +28,4 @@ dan isi folder `kage-blade` (index.html + assets) ke `/home/claude/kageblade`.
 - `hana_r.py`, `aria_r.py`, `kohaku_r.py`, `lari_r.py` berisi poligon rambut tiap pose (0-6 tarung, 7 badan lari) dan tangga warnanya. `rambut.py` (`warnai`) memetakan terang-gelap lama ke warna baru.
 - `pasang3.py` menulis semua gambar ketiga skin (strip tarung, badan lari, kartu kecil, gambar toko) dan `meta174.json` (data `SPF`).
 - `tembus.py` mencari bagian badan yang tembus pandang. Jalankan setiap kali ada gambar baru; hasil "kulit" di file `_f` harus nol.
+- Contoh skin tanpa ganti warna rambut: `yuki3.py` (Arctic Polaris, v1.75). Urutannya: `pas4.py <id> <folder lembar>`, isi `PD`, `INTI`, `GLOW`, `PROF` di `kupas.py`, `pasr.py <id>`, isi `PDR`, `TW`, `TI` di `lari3.py`, tepi kaki lewat `kaki4.py`, `pasc.py <cadangan> <id>`, lalu isi `SET` di `kartu3.py`.

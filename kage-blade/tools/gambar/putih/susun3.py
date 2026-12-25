@@ -19,7 +19,7 @@ def strip(n,warna=True):
     T,m=ubin(n);S=[];F=[];x=0
     for i,o in enumerate(T):
         q=list(m[i]);o=o.copy()
-        if warna:o,_=rambut3(n,i,o,q)
+        if warna and n in MOD:o,_=rambut3(n,i,o,q)
         y_,x_=np.where(o[...,3]>10);x0,x1,y0,y1=x_.min()-1,x_.max()+2,y_.min()-1,y_.max()+1
         y1=max(y1,PAD+q[2]);y0=min(y0,PAD) if y0>PAD-9 else y0
         c=o[y0:y1,x0:x1];dl,dt=PAD-x0,PAD-y0;f=[int(x),int(x1-x0),int(y1-y0)]+[round(float(v+(dl if k%2==0 else dt)),1) for k,v in enumerate(q[3:])];S.append(c);F.append(f);x+=int(c.shape[1])+2

@@ -2,8 +2,8 @@
 import json
 from kupas import *
 PR=json.load(open('/home/claude/putih/r4r.json'))
-PDR={'ariask':[[(236,738,64,582,64)]],'hanask':[[(186,706,60,580,74),(552,756,480,818,48)]],'kohsk':[[(198,674,82,584,70),(548,756,498,786,34)]]}
-TW={'ariask':246,'hanask':233,'kohsk':232};TI={'ariask':(490,650),'hanask':(460,640),'kohsk':(470,640)}
+PDR={'yukisk':[[(200,700,64,589,72),(560,752,498,782,44)]],'ariask':[[(236,738,64,582,64)]],'hanask':[[(186,706,60,580,74),(552,756,480,818,48)]],'kohsk':[[(198,674,82,584,70),(548,756,498,786,34)]]}
+TW={'yukisk':239,'ariask':246,'hanask':233,'kohsk':232};TI={'yukisk':(480,640),'ariask':(490,650),'hanask':(460,640),'kohsk':(470,640)}
 def badan(n,pad=14):
     g=np.array(Image.open(f'/home/claude/bak174/rig/{n}_g.webp').convert('RGBA'));w,h=TW[n],g.shape[0];old=np.zeros((h+2*pad,w+2*pad,4),np.uint8);old[pad:pad+h,pad:pad+w]=g[:,:w]
     L=Lembar(n,berkas='run',pd=PDR[n]);k,l,st,_=cv2.connectedComponentsWithStats(L.body.astype(np.uint8),connectivity=8);x,y=TI[n];u=l[y,x];assert u>0
