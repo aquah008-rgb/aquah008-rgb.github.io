@@ -2,7 +2,7 @@
 import sys,json
 from glib import *
 from PIL import Image
-SZ=[(640,360,2),(800,360,2),(854,384,1.5),(915,412,2.6),(740,340,2),(1024,600,1),(1280,800,1),(360,800,2)]
+SZ=[(640,360,2),(800,360,2),(854,384,1.5),(915,412,2.6),(740,340,2),(1024,600,1),(1280,800,1),(360,800,2),(960,412,2),(932,360,2),(690,360,2)]
 if len(sys.argv)>1:SZ=[SZ[int(x)] for x in sys.argv[1].split(',')]
 CK='''()=>{const vis=e=>{const s=getComputedStyle(e);if(s.display==='none'||s.visibility==='hidden'||+s.opacity<.05)return false;let p=e;while(p&&p!==document.body){const c=getComputedStyle(p);if(c.display==='none'||+c.opacity<.05)return false;p=p.parentElement}return true};
  const top=[...document.querySelectorAll('.scr.on')].filter(vis);if(!top.length)return[];const z=e=>+(getComputedStyle(e).zIndex)||0;let T=top[0];for(const e of top)if(z(e)>z(T)||z(e)===z(T)&&(T.compareDocumentPosition(e)&4))T=e;
@@ -19,12 +19,14 @@ SCR+=[('musim',"dlg('accPick',false);menuScr();musimScr()"),('musim 3',"musimScr
 tot=0
 for w,h,d in SZ:
     g=G(w=w,h=h,dpr=d,touch=True,save={'gift0':1,'gift1':1,'stars':[3]*50,'kris':123456,'ryo':9876543,'own':{'ren':1,'aria':1,'taro':1,'hana':1,'gin':1},'skins':{'lavaobsidian':1,'rajaiblis':1},'skin':{'ren':'lavaobsidian'},'lvl':{'ren':30,'hana':12},'mcard':{'until':4e12,'last':'x'},'seen':{},'ab':{'m':'2026-12','c':28,'d':'x'}});shots=[]
+    import os
+    if os.environ.get('INS'):g.js('p=>__ev("SAF.style.padding=\'"+p+"\';fit();0")',os.environ['INS'])
     for nm,c in SCR:
         try:g.js('c=>__ev(c+";0")',c)
         except Exception as e:print(w,h,nm,'GALAT',str(e)[:200]);continue
         g.pg.wait_for_timeout(230);r=g.js(CK);
         if r:tot+=len(r);print(f'{w}x{h} [{nm}]',r,flush=True)
-        if w in(640,800,1280,360):p=f'/tmp/ui/{w}_{len(shots):02d}.png';import os;os.makedirs('/tmp/ui',exist_ok=True);g.pg.screenshot(path=p);shots.append((nm,p))
+        if w in(640,800,1280,360,960,932,690):p=f'/tmp/ui/{w}_{len(shots):02d}.png';import os;os.makedirs('/tmp/ui',exist_ok=True);g.pg.screenshot(path=p);shots.append((nm,p))
     print(w,h,'galat',g.E[:4],g.js('__errs.slice(0,3)'),flush=True)
     if shots:
         c=6;tw=400 if w>h else 180;th=round(tw*h/w);im=Image.new('RGB',(tw*c,th*((len(shots)+c-1)//c)))

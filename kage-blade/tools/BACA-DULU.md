@@ -38,3 +38,11 @@ dan isi folder `kage-blade` (index.html + assets) ke `/home/claude/kageblade`.
 - Urutan kerja satu skin: `pas4.py <id> <folder>`, isi `semua.py`, `strip18.py <id>` (strip tarung), `pasr18.py <id>` lalu `lari18.py` / `lari18b.py` / `kaki18.py` (badan dan kaki lari), `pasc18.py` lalu `kartu18.py <id>` (kartu dan gambar toko dari pose siaga yang sama), terakhir `skin18.py <id>` (tulis ke folder game dan `meta176.json`).
 - Gambar toko dan potongan layar jurus pamungkas sekarang selalu dibuat dari pose siaga di pertarungan, bukan dari poster. Cincin emas Mahkota Gerhana diambil dari poster lalu diletakkan di belakang badan.
 - Cek: `tembus.py`, `laririg.py` (fase lari di latar terang), `cut18.py` (layar jurus pamungkas), `menu18.py` (pilih skin dan toko).
+
+## Layar panjang (sejak v1.77)
+
+- Tinggi pandangan tetap 540, lebarnya (`W`) mengikuti layar: 960 (16:9) sampai 1400. Nilainya dihitung di `fit()` dan bisa berubah saat bermain (HP diputar), jadi jangan pernah menyimpan `W` atau angka 960 / 480 di konstanta. Pakai `W`, `W/2`, `G.cam+W`.
+- Jarak aman kiri dan kanan (poni kamera, sudut membulat): `SL` dan `SR` di kanvas, `--sl` dan `--sr` di CSS, `--w` untuk lebar pandangan. Tombol, bar, dan menu baru wajib memakainya. Posisi `BTN` ditulis untuk lebar 960 lalu digeser sendiri oleh `UFT()`.
+- Serangan bos yang menyapu dari tepi ke tepi: kecepatannya harus tetap, jadi lamanya dikali lebar (contoh `G.ke`, `G.jdM`). Benda yang datang dari luar layar jangan hilang sebelum melewati tepi seberang.
+- Titik gambar kanvas di HP pelan tetap sama banyaknya: resolusi turun sedikit saat pandangan melebar (`fit()`).
+- Cek: `uji/lebarsentuh.py` (14 bentuk layar, tombol dan joystick), `uji/ui.py 1,2,3,7,8,9,10` (tulisan bertumpuk), `uji/lebarduel.py`, `uji/lebarult.py`, `uji/lebarcut.py`, `uji/lebarmain.py`, `uji/lebarlain.py`. Suite lain bisa dijalankan di layar panjang dengan `GW=800 GH=360`.

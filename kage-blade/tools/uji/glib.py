@@ -1,11 +1,12 @@
-import threading,http.server,functools,json,sys
+import threading,http.server,functools,json,sys,os
+GW,GH=int(os.environ.get('GW',960)),int(os.environ.get('GH',540))
 from playwright.sync_api import sync_playwright
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
 def serve(d='/tmp/ag'):
     s=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=d));threading.Thread(target=s.serve_forever,daemon=True).start();return s.server_port
 class G:
-    def __init__(s,w=960,h=540,dpr=1,save=None,init=None,wait=True,gl=True,touch=False,path='/index.html'):
+    def __init__(s,w=GW,h=GH,dpr=1,save=None,init=None,wait=True,gl=True,touch=False,path='/index.html'):
         s.p=sync_playwright().start();s.b=s.p.chromium.launch(args=['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist','--enable-unsafe-swiftshader','--js-flags=--expose-gc'] if gl else ['--disable-webgl','--disable-gpu','--js-flags=--expose-gc'])
         s.cx=s.b.new_context(viewport={'width':w,'height':h},device_scale_factor=dpr,has_touch=touch,is_mobile=touch);s.pg=s.cx.new_page();s.E=[]
         s.pg.on('pageerror',lambda e:s.E.append('PE '+str(e)[:400]));s.pg.on('console',lambda m:s.E.append('CE '+m.text[:400]) if m.type=='error' and 'ERR_' not in m.text and '403' not in m.text and '404' not in m.text else None)
