@@ -29,3 +29,12 @@ dan isi folder `kage-blade` (index.html + assets) ke `/home/claude/kageblade`.
 - `pasang3.py` menulis semua gambar ketiga skin (strip tarung, badan lari, kartu kecil, gambar toko) dan `meta174.json` (data `SPF`).
 - `tembus.py` mencari bagian badan yang tembus pandang. Jalankan setiap kali ada gambar baru; hasil "kulit" di file `_f` harus nol.
 - Contoh skin tanpa ganti warna rambut: `yuki3.py` (Arctic Polaris, v1.75). Urutannya: `pas4.py <id> <folder lembar>`, isi `PD`, `INTI`, `GLOW`, `PROF` di `kupas.py`, `pasr.py <id>`, isi `PDR`, `TW`, `TI` di `lari3.py`, tepi kaki lewat `kaki4.py`, `pasc.py <cadangan> <id>`, lalu isi `SET` di `kartu3.py`.
+
+## Semua skin lain dipotong ulang (sejak v1.76)
+
+- `gambar/putih/semua.py` berisi seluruh setelan per skin (koordinat lembar mentah): `INTI` (titik di badan tiap pose), `_P` dan `RJ` (letak pedang dan lebar cahaya), `GLOW`, `PROF`, `TIMPA` (pedang satu pose yang menutupi pose sebelahnya, beserta cara mengisi bagian yang tertutup), `POTONG` (garis pemisah dua pose yang bersentuhan), `HAPUS` (sisa kotoran), `LUB` (lubang asli untuk baju yang sehitam latar), `KILAU` dan `API` (cahaya murni).
+- `tambal.py` mengisi bagian badan yang tertutup pedang: `isi` (menempel bagian yang sama dari pose lain), `jembatan` (menyambung garis di atas dan bawah celah tipis), `searah` (menarik warna searah kain atau bilah).
+- `pelat.py` menghapus lambang di pelat dahi Taro (Kongo Golem) dari lembar mentah. Lambang itu tidak boleh muncul lagi di gambar mana pun.
+- Urutan kerja satu skin: `pas4.py <id> <folder>`, isi `semua.py`, `strip18.py <id>` (strip tarung), `pasr18.py <id>` lalu `lari18.py` / `lari18b.py` / `kaki18.py` (badan dan kaki lari), `pasc18.py` lalu `kartu18.py <id>` (kartu dan gambar toko dari pose siaga yang sama), terakhir `skin18.py <id>` (tulis ke folder game dan `meta176.json`).
+- Gambar toko dan potongan layar jurus pamungkas sekarang selalu dibuat dari pose siaga di pertarungan, bukan dari poster. Cincin emas Mahkota Gerhana diambil dari poster lalu diletakkan di belakang badan.
+- Cek: `tembus.py`, `laririg.py` (fase lari di latar terang), `cut18.py` (layar jurus pamungkas), `menu18.py` (pilih skin dan toko).
